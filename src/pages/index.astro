@@ -36,7 +36,7 @@ function claimImage(article: (typeof articles)[number] | undefined) {
 }
 const leadImage = claimImage(lead), secondaryImage = claimImage(secondary), thirdImage = claimImage(third), appImage = claimImage(appStory);
 const homeTitle = 'GameNews: GTA VI News & Upcoming PC Games';
-const homeDescription = 'GameNews covers the GTA VI release date, upcoming PC games, and official Steam downloads. Rockstar says GTA VI has been available on PlayStation 5 and Xbox Series X|S since November 19, 2026. Checked 23 November 2026.';
+const homeDescription = 'PC game release dates for 2026–2027, system requirements compared, and GTA VI news. Every date and spec is checked against Steam and the publisher.';
 const site = Astro.site;
 const homeUrl = pageUrl(site, '/');
 const organizationId = site ? new URL('/#organization', site).toString() : undefined;
