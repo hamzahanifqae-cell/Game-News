@@ -81,7 +81,7 @@ const topics = [
 ---
 <BaseLayout title={homeTitle} description={homeDescription} canonicalPath="/" jsonLd={homeJsonLd} adPageEligible={articles.length > 0}>
 <div class="magazine mx-auto max-w-6xl px-4 sm:px-6">
-  <nav class="topic-strip" aria-label="Explore topics"><span class="explore-label">EXPLORE</span><a href="/news/gta-vi-release-watchlist">GTA VI</a><a href="/games">PC gaming</a><a href="/apps">Game profiles</a><a href="/blog">Upcoming games</a><a href="/about">How we write</a><a href="/blog" class="all-topics">All stories <span aria-hidden="true">↗</span></a></nav>
+  <nav class="topic-strip" aria-label="Explore topics"><span class="explore-label">EXPLORE</span><a href="/news/gta-vi-release-watchlist">GTA VI</a><a href="/games">PC gaming</a><a href="/blog">Upcoming games</a><a href="/about">How we write</a><a href="/blog" class="all-topics">All stories <span aria-hidden="true">↗</span></a></nav>
   <GtaSpotlight />
   <section class="popular-downloads" aria-label="Popular games"><div class="section-top"><div><p class="section-eyebrow">READY TO PLAY</p><h2>Popular games. Official downloads.</h2></div><a href="/games" class="text-link">All popular games ↗</a></div><div class="grid gap-5 md:grid-cols-3">{games.map(game => <AppCard app={game} showImage={Boolean(game.data.coverImage)} />)}</div>
   {otherGames.length > 0 && <nav class="crawl-links" aria-label="More popular PC games">{otherGames.map(game => <a href={`/apps/${game.id}`}>{game.data.name}</a>)}</nav>}
