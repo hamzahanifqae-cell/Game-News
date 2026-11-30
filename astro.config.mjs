@@ -75,6 +75,13 @@ function contentLastmods() {
     return dates;
   }
   if (newestArticle) dates.set('/blog', newestArticle);
+  try {
+    const specsPath = fileURLToPath(new URL('./src/data/pc-requirements.json', import.meta.url));
+    const checked = JSON.parse(readFileSync(specsPath, 'utf8')).checkedAt;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(checked)) dates.set('/pc-requirements', checked);
+  } catch {
+    // The page stays in the sitemap without a lastmod when the snapshot cannot be read.
+  }
   if (privacyPolicyReady) {
     try {
       const privacyPath = fileURLToPath(new URL('./src/content/legal/privacy.mdoc', import.meta.url));
