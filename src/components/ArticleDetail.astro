@@ -9,6 +9,7 @@ import TableOfContents from './TableOfContents.astro';
 import TrailerEmbed from './TrailerEmbed.astro';
 import SteamWatch from './SteamWatch.astro';
 import SteamWidget from './SteamWidget.astro';
+import DateHistory from './DateHistory.astro';
 import ArticleCard from './ArticleCard.astro';
 import ArticleSidebar from './ArticleSidebar.astro';
 import { ADSTERRA_NATIVE_KEY, ADSTERRA_NATIVE_SRC, adsterraWriteScript } from '../lib/adsterra';
@@ -144,6 +145,9 @@ const structuredData = {
         <Content inArticleAd={true} />
       </div>
     </div>
+
+    {/* News articles get a release date history, unless the body already has its own Timeline. */}
+    {data.type === 'news' && !headings.some((h) => /^timeline$/i.test(h.text)) && <DateHistory article={article} />}
 
     {data.steamAppIds && data.steamAppIds.length > 0 && <SteamWidget appIds={data.steamAppIds} />}
 

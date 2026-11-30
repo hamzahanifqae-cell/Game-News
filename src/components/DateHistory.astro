@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatEditorialDate } from '../lib/seo';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+}
+
+// Release date history for news articles: the current date or window, then every official
+// change recorded in dateChanges (oldest first). The daily task adds a change only when Steam,
+// the publisher or the platform holder confirms it.
+const { data } = Astro.props.article;
+const changes = [...data.dateChanges].sort((a, b) => a.announced.valueOf() - b.announced.valueOf());
+const window = data.releaseWindow ?? 'To be announced';
+// When the note already starts with the window ("April 2027 per CI Games…"), show the note alone.
+const noteRepeatsWindow = !data.releaseDate && data.releaseDateNote.toLowerCase().startsWith(window.toLowerCase());
+const note = data.releaseDateNote && !noteRepeatsWindow ? ` (${data.releaseDateNote})` : '';
+const current = noteRepeatsWindow
+  ? { label: 'Current window', value: data.releaseDateNote.charAt(0).toUpperCase() + data.releaseDateNote.slice(1) }
+  : data.released && data.releaseDate
+  ? { label: 'Released', value: formatEditorialDate(data.releaseDate) }
+  : data.releaseDate
+    ? { label: 'Current date', value: formatEditorialDate(data.releaseDate) }
+    : { label: 'Current window', value: window };
+---
+
+<section class="date-history mt-10 rounded-lg border border-line bg-surface p-5 sm:p-6" aria-labelledby="date-history">
+  <h2 id="date-history" class="text-xl font-semibold tracking-tight text-ink">Release date history</h2>
+  <p class="mt-3 leading-7 text-ink"><strong>{current.label}:</strong> {current.value}<span class="text-ink-muted">{note}</span></p>
+  {changes.length > 0 ? (
+    <ol class="mt-4 space-y-3 border-l-2 border-line pl-4 leading-7">
+      {changes.map((change) => (
+        <li>
+          <time class="font-semibold text-ink" datetime={change.announced.toISOString().slice(0, 10)}>{formatEditorialDate(change.announced)}</time>
+          <span class="text-ink">: {change.change}.</span>{' '}
+          <span class="text-ink-muted">Source: <a class="underline text-brand-700" href={change.sourceUrl} rel="noopener">{change.sourceName}</a>.</span>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p class="mt-3 leading-7 text-ink-muted">No official date change since GameNews started covering this game on {formatEditorialDate(data.publishDate)}.</p>
+  )}
+  <p class="mt-4 text-sm leading-6 text-ink-muted">We re-check the date against Steam and the publisher and record every official change here. All dates: <a class="underline text-brand-700" href="/blog">PC release calendar</a>.</p>
+</section>
