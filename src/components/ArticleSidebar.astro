@@ -49,7 +49,7 @@ const gameName = (title: string) => {
               <time class="side-date" datetime={article.data.releaseDate!.toISOString().slice(0, 10)}>
                 {shortDate.format(article.data.releaseDate!)}
               </time>
-              <span class="side-name">{gameName(article.data.title)}</span>
+              <span class="side-name">{article.data.gameName ?? gameName(article.data.title)}</span>
             </a>
           </li>
         ))}

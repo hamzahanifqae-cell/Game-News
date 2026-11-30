@@ -72,6 +72,23 @@ const articles = defineCollection({
       releaseDate: z.coerce.date().optional(),
       // Short source note shown next to the date on /blog, e.g. "confirmed on Steam, checked 18 November 2026".
       releaseDateNote: z.string().default(''),
+      // Release calendar on /blog. Only what the article itself confirms from official sources.
+      gameName: z.string().optional(),
+      // e.g. "PC (Steam, Epic)", "PS5". Platforms the article could not confirm are left out.
+      platforms: z.array(z.string()).default([]),
+      // Announced window when there is no calendar day yet, e.g. "April 2027", "Late 2027", "To be announced".
+      releaseWindow: z.string().optional(),
+      // Official date changes, newest last. Only changes with a dated official source.
+      dateChanges: z
+        .array(
+          z.object({
+            announced: z.coerce.date(),
+            change: z.string(),
+            sourceName: z.string(),
+            sourceUrl: z.string().url(),
+          })
+        )
+        .default([]),
       // Official trailer, embedded with YouTube's player. Only uploads verified (via YouTube oEmbed)
       // to be on the publisher's own channel; nothing is downloaded or re-hosted.
       trailer: z

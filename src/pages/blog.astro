@@ -6,28 +6,40 @@ import AdSidebar from '../components/AdSidebar.astro';
 import { getPublicCollection, sortByPublishDateDesc } from '../lib/content';
 import { formatEditorialDate, pageUrl } from '../lib/seo';
 const articles = sortByPublishDateDesc(await getPublicCollection('articles'));
-// Each article appears once: upcoming games by release month, then undated ones, then games
-// that are out, then guides. A game whose releaseDate has passed moves to "Recently released"
-// on the next build (see hasReleased in lib/content.ts).
+// Each game appears once: dated releases, then games with only a window, then games that are
+// out, then guides. A game whose releaseDate has passed moves to "Recently released" on the next
+// build (see hasReleased in lib/content.ts).
 const news = articles.filter(article => article.data.type === 'news');
 const upcoming = news.filter(article => !article.data.released);
 const dated = upcoming.filter(article => article.data.releaseDate).sort((a, b) => a.data.releaseDate!.valueOf() - b.data.releaseDate!.valueOf());
-const undated = upcoming.filter(article => !article.data.releaseDate);
+// Rough order for announced windows: a named month or quarter first, then "Late YEAR", then a
+// bare year, then games with nothing announced.
+const monthIndex = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+function windowOrder(window: string | undefined): number {
+  const text = (window ?? '').toLowerCase();
+  const year = Number(text.match(/20\d\d/)?.[0] ?? 9999);
+  const month = monthIndex.findIndex(name => text.includes(name));
+  const quarter = Number(text.match(/q([1-4])/)?.[1] ?? 0);
+  const within = month >= 0 ? month : quarter ? (quarter - 1) * 3 + 1 : text.includes('late') ? 9 : text.includes('early') ? 1 : 11.5;
+  return year * 12 + within;
+}
+const undated = upcoming
+  .filter(article => !article.data.releaseDate)
+  .sort((a, b) => windowOrder(a.data.releaseWindow) - windowOrder(b.data.releaseWindow));
 const released = news.filter(article => article.data.released);
 const guides = articles.filter(article => article.data.type !== 'news');
-const monthFormat = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const monthMap = new Map<string, { key: string; label: string; entries: typeof dated }>();
-for (const article of dated) {
-  const date = article.data.releaseDate!;
-  const key = `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
-  if (!monthMap.has(key)) monthMap.set(key, { key, label: monthFormat.format(date), entries: [] });
-  monthMap.get(key)!.entries.push(article);
-}
-const months = [...monthMap.values()].map(month => [month, month.entries] as const);
 const articlePaths = { review: 'reviews', tutorial: 'tutorials', troubleshooting: 'troubleshooting', news: 'news' } as const;
-const pageTitle = 'Upcoming PC Games: Release Dates & Watchlist';
-const pageHeading = 'Upcoming PC games and release dates.';
-const pageDescription = 'Upcoming PC game release dates and watchlists, including Fable, Persona 4 Revival, and Final Fantasy VII Revelation, checked against official listings.';
+const href = (article: (typeof articles)[number]) => `/${articlePaths[article.data.type]}/${article.id}`;
+const gameName = (article: (typeof articles)[number]) => article.data.gameName ?? article.data.title;
+const sentence = (text: string) => (text ? text.charAt(0).toUpperCase() + text.slice(1) : '');
+const lastChecked = upcoming
+  .map(article => article.data.updatedDate ?? article.data.publishDate)
+  .reduce<Date | undefined>((latest, date) => (!latest || date > latest ? date : latest), undefined);
+const withChanges = news.filter(article => article.data.dateChanges.length > 0);
+
+const pageTitle = 'PC Game Release Dates 2026–2027: Calendar';
+const pageHeading = 'PC game release dates, 2026–2027.';
+const pageDescription = `Release calendar for ${upcoming.length} upcoming PC games: confirmed dates, platforms, PC stores and every official date change, each checked against Steam and the publisher.`;
 const site = Astro.site;
 const listUrl = pageUrl(site, '/blog');
 const jsonLd = site && listUrl ? {
@@ -36,13 +48,15 @@ const jsonLd = site && listUrl ? {
   name: pageHeading,
   description: pageDescription,
   url: listUrl,
+  ...(lastChecked ? { dateModified: lastChecked.toISOString() } : {}),
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: articles.map((article, index) => ({
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    itemListElement: [...dated, ...undated].map((article, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      name: article.data.title,
-      url: new URL(`/${articlePaths[article.data.type]}/${article.id}`, site).toString(),
+      name: gameName(article),
+      url: new URL(href(article), site).toString(),
     })),
   },
 } : undefined;
@@ -51,27 +65,59 @@ const jsonLd = site && listUrl ? {
 <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_160px] lg:gap-10">
 <section class="min-w-0">
 <Breadcrumbs items={[{ label: 'Upcoming games' }]} />
-<p class="editorial-kicker text-brand-700">The watchlist</p>
+<p class="editorial-kicker text-brand-700">Release calendar</p>
 <h1 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{pageHeading}</h1>
-<p class="mt-4 max-w-2xl leading-7 text-ink-muted">These upcoming PC game releases are dated editorial snapshots. A confirmed date is a calendar day on the official listing when that article was checked. A tentative entry has no calendar day. A console date is not a PC date. Games you can install now are on <a class="underline text-brand-700" href="/games">popular PC games</a>.</p>
-<h2 class="mt-10 text-2xl font-semibold tracking-tight text-ink">Upcoming PC game releases by month</h2>
-{months.map(([month, entries]) => (
-  <section class="mt-8" aria-labelledby={`month-${month.key}`}>
-    <h3 id={`month-${month.key}`} class="text-lg font-semibold text-ink">{month.label}</h3>
-    <div class="mt-4 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{entries.map(article => (
-      <div><p class="mb-2 text-[13px] leading-5 text-ink-muted"><strong class="text-ink">{formatEditorialDate(article.data.releaseDate!)}</strong>{article.data.releaseDateNote && ` — ${article.data.releaseDateNote}`}</p><ArticleCard article={article} showImage={false} /></div>
-    ))}</div>
-  </section>
-))}
-{undated.length > 0 && <section class="mt-10" aria-labelledby="no-date">
-  <h3 id="no-date" class="text-lg font-semibold text-ink">No PC calendar date yet</h3>
-  <div class="mt-4 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{undated.map(article => (
-    <div>{article.data.releaseDateNote && <p class="mb-2 text-[13px] leading-5 text-ink-muted">{article.data.releaseDateNote.charAt(0).toUpperCase() + article.data.releaseDateNote.slice(1)}</p>}<ArticleCard article={article} showImage={false} /></div>
-  ))}</div>
+<p class="mt-4 max-w-2xl leading-7 text-ink-muted">Every upcoming game we cover, in release order. A date is listed only when the official Steam page or the publisher gives a calendar day; otherwise you see the announced window. Platforms are the ones we could confirm from official sources. Each row links to the full article with sources.{lastChecked && <> Latest check: <strong class="text-ink">{formatEditorialDate(lastChecked)}</strong>.</>}</p>
+<p class="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">Games you can install now are on <a class="underline text-brand-700" href="/games">popular PC games</a>.</p>
+
+<h2 id="dated" class="mt-10 text-2xl font-semibold tracking-tight text-ink">Confirmed release dates</h2>
+<table class="calendar mt-5">
+  <thead><tr><th scope="col">Date</th><th scope="col">Game</th><th scope="col">Platforms</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    {dated.map(article => (
+      <tr>
+        <td class="date"><time datetime={article.data.releaseDate!.toISOString().slice(0, 10)}>{formatEditorialDate(article.data.releaseDate!)}</time></td>
+        <th scope="row" class="game"><a href={href(article)}>{gameName(article)}</a>{article.data.dateChanges.length > 0 && <span class="moved">Date changed</span>}</th>
+        <td class="platforms">{article.data.platforms.join(' · ') || 'See article'}</td>
+        <td class="source">{sentence(article.data.releaseDateNote)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+{undated.length > 0 && <>
+<h2 id="window" class="mt-12 text-2xl font-semibold tracking-tight text-ink">Announced window, no day yet</h2>
+<table class="calendar mt-5">
+  <thead><tr><th scope="col">Window</th><th scope="col">Game</th><th scope="col">Platforms</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    {undated.map(article => (
+      <tr>
+        <td class="date">{article.data.releaseWindow ?? 'To be announced'}</td>
+        <th scope="row" class="game"><a href={href(article)}>{gameName(article)}</a>{article.data.dateChanges.length > 0 && <span class="moved">Date changed</span>}</th>
+        <td class="platforms">{article.data.platforms.join(' · ') || 'See article'}</td>
+        <td class="source">{sentence(article.data.releaseDateNote)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+</>}
+
+{withChanges.length > 0 && <section class="mt-12" aria-labelledby="changes">
+  <h2 id="changes" class="text-2xl font-semibold tracking-tight text-ink">Date changes</h2>
+  <p class="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">Delays and earlier launches, each with the official announcement it came from.</p>
+  <ul class="mt-5 space-y-3 leading-7">
+    {withChanges
+      .flatMap(article => article.data.dateChanges.map(change => ({ article, change })))
+      .sort((a, b) => b.change.announced.valueOf() - a.change.announced.valueOf())
+      .map(({ article, change }) => (
+        <li><strong class="text-ink">{formatEditorialDate(change.announced)}</strong> — <a class="font-semibold text-brand-700 underline" href={href(article)}>{gameName(article)}</a>: {change.change} (<a class="underline" href={change.sourceUrl} rel="noopener">{change.sourceName}</a>).</li>
+      ))}
+  </ul>
 </section>}
+
 {released.length > 0 && <section class="mt-14" aria-labelledby="recently-released">
   <h2 id="recently-released" class="text-2xl font-semibold tracking-tight text-ink">Recently released</h2>
-  <p class="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">These games have left the watchlist. Each article was updated with the official release details.</p>
+  <p class="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">These games have left the calendar. Each article was updated with the official release details.</p>
   <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{released.map(article => <ArticleCard article={article} showImage={false} />)}</div>
 </section>}
 {guides.length > 0 && <section class="mt-14" aria-labelledby="guides">
@@ -82,3 +128,22 @@ const jsonLd = site && listUrl ? {
 <AdSidebar />
 </div>
 </BaseLayout>
+
+<style>
+  .calendar { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5rem; }
+  .calendar thead th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-muted); padding: 0 0.75rem 0.5rem 0; border-bottom: 1px solid currentColor; }
+  .calendar td, .calendar tbody th { padding: 0.75rem 0.75rem 0.75rem 0; vertical-align: top; text-align: left; border-bottom: 1px solid var(--color-line); }
+  .calendar .date { white-space: nowrap; font-weight: 600; }
+  .calendar .game { font-weight: 600; }
+  .calendar .game a { text-decoration: underline; text-underline-offset: 3px; }
+  .calendar .moved { display: block; margin-top: 0.25rem; width: fit-content; font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 0.375rem; border: 1px solid currentColor; border-radius: 0.25rem; opacity: 0.75; }
+  .calendar .platforms, .calendar .source { font-size: 0.875rem; color: var(--color-ink-muted); }
+  /* Phones: each row becomes a small card, so the page never scrolls sideways. */
+  @media (max-width: 639px) {
+    .calendar thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .calendar, .calendar tbody, .calendar tr, .calendar td, .calendar tbody th { display: block; }
+    .calendar tr { padding: 0.875rem 0; border-bottom: 1px solid var(--color-line); }
+    .calendar td, .calendar tbody th { padding: 0.125rem 0; border: 0; }
+    .calendar .date { font-size: 0.8125rem; }
+  }
+</style>
