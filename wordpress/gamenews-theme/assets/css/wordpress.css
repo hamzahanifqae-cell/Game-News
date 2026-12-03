@@ -1,0 +1,5 @@
+/* Small additions for WordPress. Everything else is the Astro site's compiled CSS (site.css). */
+.admin-bar .site-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .site-header { top: 46px; } }
+.screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nav-links { display: flex; gap: 12px; font-weight: 600; }

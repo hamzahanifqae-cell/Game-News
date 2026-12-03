@@ -1,0 +1,330 @@
+{
+  "checkedAt": "2026-12-02",
+  "source": "Steam store API (appdetails, US English)",
+  "games": {
+    "ananta-watchlist": {
+      "steamAppId": 4814120,
+      "name": "ANANTA",
+      "minimum": null,
+      "recommended": null
+    },
+    "clockwork-revolution-watchlist": {
+      "steamAppId": 2439280,
+      "name": "Clockwork Revolution",
+      "minimum": null,
+      "recommended": null
+    },
+    "danganronpa-2x2-watchlist": {
+      "steamAppId": 3751230,
+      "name": "Danganronpa 2x2",
+      "minimum": {
+        "os": "Windows 11 (64-bit)",
+        "processor": "Core i5-10500 or Ryzen 5 2600X",
+        "memory": "8 GB RAM",
+        "graphics": "NVIDIA GeForce GTX 1660 or AMD Radeon RX 5600 XT (Full HD)",
+        "directx": "Version 12",
+        "storage": "30 GB available space",
+        "notes": "*SSD storage is recommended. *Storage requirement becomes 40 GB if the digital deluxe edition contents app is also installed."
+      },
+      "recommended": {
+        "os": "Windows 11 (64-bit)",
+        "processor": "Core i5-10500 or Ryzen 5 2600X",
+        "memory": "8 GB RAM",
+        "graphics": "NVIDIA GeForce RTX 2060 or AMD Radeon RX 6600 (Full HD) | NVIDIA GeForce RTX 3060 or RX 6600 XT (4K)",
+        "directx": "Version 12",
+        "storage": "30 GB available space",
+        "notes": "*SSD storage is recommended. *Storage requirement becomes 40 GB if the digital deluxe edition contents app is also installed."
+      }
+    },
+    "eternal-anima-watchlist": {
+      "steamAppId": 3781790,
+      "name": "Eternal Anima",
+      "minimum": null,
+      "recommended": null
+    },
+    "exodus-watchlist": {
+      "steamAppId": 3230960,
+      "name": "EXODUS",
+      "minimum": {
+        "os": "Windows 10 | Windows 11",
+        "processor": "Intel Core i5-10400 | AMD Ryzen 5 3600",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA RTX 2060 6GB | AMD RX 6600 8GB",
+        "directx": "Version 12",
+        "storage": "110 GB available space"
+      },
+      "recommended": {
+        "os": "Windows 10 | Windows 11",
+        "processor": "Intel Core i7-11700 | AMD Ryzen 5 7600",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA RTX 3080 10GB | AMD RX 7700 XT 12GB",
+        "directx": "Version 12",
+        "storage": "110 GB available space"
+      }
+    },
+    "fable-watchlist": {
+      "steamAppId": 2769570,
+      "name": "Fable",
+      "minimum": {
+        "os": "Windows 10 22H2",
+        "processor": "AMD Ryzen 5 2600 / Intel i7‐6850K",
+        "memory": "12 GB RAM",
+        "graphics": "AMD Radeon RX 6600 / Nvidia RTX 5050 / NVIDIA GeForce RTX 2060 / Intel A580",
+        "directx": "Version 12",
+        "storage": "135 GB available space",
+        "notes": "SSD required"
+      },
+      "recommended": {
+        "os": "Windows 10 22H2",
+        "processor": "AMD Ryzen 5 5600 / Intel i5‐11600KF",
+        "memory": "16 GB RAM",
+        "graphics": "AMD Radeon RX 6700 XT/ NVIDIA GeForce RTX 3060TI",
+        "directx": "Version 12",
+        "storage": "135 GB available space",
+        "notes": "SSD required"
+      }
+    },
+    "final-fantasy-vii-revelation-watchlist": {
+      "steamAppId": 4354570,
+      "name": "Final Fantasy VII Revelation",
+      "minimum": null,
+      "recommended": null
+    },
+    "gundam-rogue-orbit-watchlist": {
+      "steamAppId": 1963680,
+      "name": "GUNDAM ROGUE ORBIT",
+      "minimum": null,
+      "recommended": null
+    },
+    "kingdom-hearts-iv-watchlist": {
+      "steamAppId": 3216600,
+      "name": "Kingdom Hearts IV",
+      "minimum": null,
+      "recommended": null
+    },
+    "light-no-fire-watchlist": {
+      "steamAppId": 2719590,
+      "name": "Light No Fire",
+      "minimum": null,
+      "recommended": null
+    },
+    "lords-of-the-fallen-ii-watchlist": {
+      "steamAppId": 4767480,
+      "name": "Lords of the Fallen II",
+      "minimum": {
+        "os": "Windows 11",
+        "processor": "Intel i5 8400 / AMD Ryzen 5 2600",
+        "memory": "12 GB RAM",
+        "graphics": "NVIDIA RTX-2060 / AMD Radeon RX 5700"
+      },
+      "recommended": {
+        "os": "Windows 11",
+        "processor": "Intel i7 8700 / AMD Ryzen 5 3600",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA RTX-3080 / AMD Radeon RX 6800 XT"
+      }
+    },
+    "metro-2039-watchlist": {
+      "steamAppId": 2590240,
+      "name": "Metro 2039",
+      "minimum": null,
+      "recommended": null
+    },
+    "outward-2-watchlist": {
+      "steamAppId": 2849490,
+      "name": "Outward 2",
+      "minimum": {
+        "os": "WINDOWS 10",
+        "processor": "Ryzen 3 1300X",
+        "memory": "8 GB RAM",
+        "graphics": "GeForce GTX 960",
+        "storage": "25 GB available space",
+        "notes": "You can also go below Minimum and play our Potato mode. We don't guarantee a 100% gameplay parity but it should be playable"
+      },
+      "recommended": {
+        "os": "Windows 11",
+        "processor": "Ryzen 5 5600X",
+        "memory": "16 GB RAM",
+        "graphics": "GeForce RTX 3060",
+        "storage": "25 GB available space"
+      }
+    },
+    "persona-4-revival-watchlist": {
+      "steamAppId": 2963950,
+      "name": "Persona 4 Revival",
+      "minimum": null,
+      "recommended": null
+    },
+    "phantom-blade-zero-watchlist": {
+      "steamAppId": 4115450,
+      "name": "Phantom Blade Zero",
+      "minimum": {
+        "os": "Windows 10/11 (64bit required)",
+        "processor": "Intel Core i7-8700K / AMD Ryzen 5 3600",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA GeForce GTX 1660 6GB / AMD Radeon RX 5500 XT 8GB",
+        "directx": "Version 12",
+        "storage": "145 GB available space",
+        "notes": "1080p / 30 FPS with upscaling enabled. SSD installation required."
+      },
+      "recommended": {
+        "os": "Windows 10/11 (64bit required)",
+        "processor": "Intel Core i5-10600K / AMD Ryzen 5 5600X",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA GeForce RTX 3060 Ti 8GB / AMD Radeon RX 6700 XT 12GB",
+        "directx": "Version 12",
+        "storage": "145 GB available space",
+        "notes": "1440p / 60 FPS with upscaling enabled. SSD installation required."
+      }
+    },
+    "resident-evil-veronica-watchlist": {
+      "steamAppId": 4824610,
+      "name": "Resident Evil Veronica",
+      "minimum": null,
+      "recommended": null
+    },
+    "romancing-saga-3-destinies-united-watchlist": {
+      "steamAppId": 4214960,
+      "name": "Romancing SaGa 3: Destinies United",
+      "minimum": {
+        "os": "Windows 11 64bit",
+        "processor": "AMD Ryzen 3 3100 3.6GHz (4Core/8Thread) / Intel Core i3-8100 3.6GHz (4Core/4Thread)",
+        "memory": "8 GB RAM",
+        "graphics": "AMD Radeon RX 6400 / Intel Arc A380 / NVIDIA GeForce GTX 1630",
+        "directx": "Version 12",
+        "storage": "30 GB available space",
+        "notes": "1920 × 1080 @ 30 fps"
+      },
+      "recommended": {
+        "os": "Windows 11 64bit",
+        "processor": "AMD Ryzen 3 3100 3.6GHz (4Core/8Thread) / Intel Core i3-8100 3.6GHz (4Core/4Thread)",
+        "memory": "8 GB RAM",
+        "graphics": "AMD Radeon RX 5500 XT / Intel Arc A580 / NVIDIA GeForce GTX 1660",
+        "directx": "Version 12",
+        "storage": "30 GB available space",
+        "notes": "1920 × 1080 @ 60 fps"
+      }
+    },
+    "stranger-than-heaven-watchlist": {
+      "steamAppId": 4260840,
+      "name": "Stranger Than Heaven",
+      "minimum": null,
+      "recommended": null
+    },
+    "the-expanse-osiris-reborn-watchlist": {
+      "steamAppId": 3727390,
+      "name": "The Expanse: Osiris Reborn",
+      "minimum": null,
+      "recommended": null
+    },
+    "the-wolf-among-us-2-watchlist": {
+      "steamAppId": 1884870,
+      "name": "The Wolf Among Us 2",
+      "minimum": null,
+      "recommended": null
+    },
+    "tomb-raider-legacy-of-atlantis-watchlist": {
+      "steamAppId": 3558670,
+      "name": "Tomb Raider: Legacy of Atlantis",
+      "minimum": {
+        "os": "Windows 11",
+        "processor": "i5-10400 || Ryzen 5 3600",
+        "memory": "16 GB RAM",
+        "graphics": "RTX 2070 8GB || RX 5700 8GB",
+        "directx": "Version 12",
+        "storage": "80 GB available space",
+        "notes": "1080p / 30 FPS / Low preset / Balanced upscaling; SSD required"
+      },
+      "recommended": {
+        "os": "Windows 11",
+        "processor": "i5-12400 || Ryzen 5 7600X",
+        "memory": "16 GB RAM",
+        "graphics": "RTX 3080 10GB || RX 6800XT 16GB",
+        "directx": "Version 12",
+        "storage": "80 GB available space",
+        "notes": "1080p / 60 FPS / High preset / Quality upscaling; SSD required"
+      }
+    },
+    "trine-6-together-in-time-watchlist": {
+      "steamAppId": 2932260,
+      "name": "Trine 6: Together in Time",
+      "minimum": {
+        "os": "Windows 11-64 bit",
+        "processor": "AMD Ryzen 3 3200G (or Intel i3-10100)",
+        "memory": "16 GB RAM",
+        "graphics": "GTX 1050 Ti (or AMD RX 570)",
+        "directx": "Version 12",
+        "storage": "12 GB available space"
+      },
+      "recommended": {
+        "os": "Windows 11-64 bit",
+        "processor": "AMD Ryzen 5 2600X (Or Intel i5-8600k)",
+        "memory": "16 GB RAM",
+        "graphics": "RTX 3060 (Or AMD RX 6600)",
+        "directx": "Version 12",
+        "storage": "12 GB available space"
+      }
+    },
+    "tropico-7-watchlist": {
+      "steamAppId": 1853440,
+      "name": "Tropico 7",
+      "minimum": {
+        "os": "Windows 11",
+        "processor": "Core i5-10400F / Ryzen 5 2600X",
+        "memory": "16 GB RAM",
+        "graphics": "6 GB VRAM (GeForce RTX 2060 / Radeon RX 5600XT)",
+        "directx": "Version 12",
+        "storage": "40 GB available space",
+        "notes": "Normal Settings | Full-HD"
+      },
+      "recommended": {
+        "os": "Windows 11",
+        "processor": "Core i5-14600K / Ryzen 5 7600X",
+        "memory": "16 GB RAM",
+        "graphics": "GeForce RTX 4060 / Radeon RX 7600XT",
+        "directx": "Version 12",
+        "storage": "40 GB available space",
+        "notes": "Normal Settings | Full-HD"
+      }
+    },
+    "warhammer-40000-dark-heresy-watchlist": {
+      "steamAppId": 3710600,
+      "name": "Warhammer 40,000: Dark Heresy",
+      "minimum": {
+        "os": "Windows 10",
+        "processor": "Intel Core i5-7600 / AMD Ryzen 5 1600",
+        "memory": "8 GB RAM",
+        "graphics": "NVIDIA GeForce GTX 1060 / AMD Radeon RX 580",
+        "directx": "Version 12",
+        "storage": "100 GB available space"
+      },
+      "recommended": {
+        "os": "Windows 10",
+        "processor": "Intel Core i5-12600 / AMD Ryzen 5 5600",
+        "memory": "16 GB RAM",
+        "graphics": "GeForce RTX 3060 Ti / Radeon RX 6700 XT",
+        "directx": "Version 12",
+        "storage": "100 GB available space"
+      }
+    },
+    "witchbrook-watchlist": {
+      "steamAppId": 1846700,
+      "name": "Witchbrook",
+      "minimum": {
+        "os": "Windows 10+, 64-bit only",
+        "processor": "Quad-core CPU",
+        "memory": "8 GB RAM",
+        "graphics": "DX11 compatible video card with at least 4 GB VRAM",
+        "directx": "Version 11",
+        "storage": "2 GB available space"
+      },
+      "recommended": null
+    },
+    "wo-long-2-wings-of-ember-watchlist": {
+      "steamAppId": 4507990,
+      "name": "Wo Long 2: Wings of Ember",
+      "minimum": null,
+      "recommended": null
+    }
+  }
+}

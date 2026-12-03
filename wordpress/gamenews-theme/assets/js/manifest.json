@@ -1,0 +1,201 @@
+{
+  "home": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    }
+  ],
+  "article": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    },
+    {
+      "inline": "inline-article-1.js",
+      "preview": "var e=[...document.querySelectorAll(`[data-toc-link]`)],t=e.map(e=>document.getElementById(e.dataset.tocLink)).filter(e="
+    },
+    {
+      "inline": "inline-article-2.js",
+      "preview": "document.querySelectorAll(`.trailer-play`).forEach(e=>{e.addEventListener(`click`,()=>{let t=document.createElement(`ifr"
+    }
+  ],
+  "calendar": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    }
+  ],
+  "games": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    }
+  ],
+  "app": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    }
+  ],
+  "specs": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    }
+  ],
+  "about": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    }
+  ],
+  "contact": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    }
+  ],
+  "privacy": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    }
+  ],
+  "search": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    },
+    {
+      "inline": "inline-search-1.js",
+      "preview": "\n    const { entries, production } = JSON.parse(document.getElementById('search-data').textContent);\n    const form = do"
+    }
+  ],
+  "notFound": [
+    {
+      "src": "ConsentBanner.astro_astro_type_script_index_0_lang.BhoYvMZE.js"
+    },
+    {
+      "inline": "inline-home-1.js",
+      "preview": "function e(...e){window.dataLayer=window.dataLayer||[],window.dataLayer.push(e)}var t=!1;function n(n){if(t)return;t=!0;"
+    },
+    {
+      "inline": "inline-home-2.js",
+      "preview": "\n  const root = document.getElementById('header-search');\n  const toggle = document.getElementById('header-search-toggle"
+    },
+    {
+      "inline": "inline-home-3.js",
+      "preview": "var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`menu-ic"
+    }
+  ]
+}

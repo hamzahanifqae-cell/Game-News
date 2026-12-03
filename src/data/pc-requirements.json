@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-03",
   "source": "Steam store API (appdetails, US English)",
   "games": {
     "ananta-watchlist": {
@@ -35,6 +35,12 @@
         "storage": "30 GB available space",
         "notes": "*SSD storage is recommended. *Storage requirement becomes 40 GB if the digital deluxe edition contents app is also installed."
       }
+    },
+    "eternal-anima-watchlist": {
+      "steamAppId": 3781790,
+      "name": "Eternal Anima",
+      "minimum": null,
+      "recommended": null
     },
     "exodus-watchlist": {
       "steamAppId": 3230960,
@@ -81,6 +87,12 @@
     "final-fantasy-vii-revelation-watchlist": {
       "steamAppId": 4354570,
       "name": "Final Fantasy VII Revelation",
+      "minimum": null,
+      "recommended": null
+    },
+    "gundam-rogue-orbit-watchlist": {
+      "steamAppId": 1963680,
+      "name": "GUNDAM ROGUE ORBIT",
       "minimum": null,
       "recommended": null
     },
@@ -164,6 +176,12 @@
         "storage": "145 GB available space",
         "notes": "1440p / 60 FPS with upscaling enabled. SSD installation required."
       }
+    },
+    "resident-evil-veronica-watchlist": {
+      "steamAppId": 4824610,
+      "name": "Resident Evil Veronica",
+      "minimum": null,
+      "recommended": null
     },
     "romancing-saga-3-destinies-united-watchlist": {
       "steamAppId": 4214960,
@@ -269,6 +287,20 @@
         "notes": "Normal Settings | Full-HD"
       }
     },
+    "vindictus-defying-fate-watchlist": {
+      "steamAppId": 2814860,
+      "name": "Vindictus: Defying Fate",
+      "minimum": {
+        "os": "Windows 10",
+        "processor": "Intel Core i5-9400F @ 2.9GHz / AMD Ryzen 7 1800X @ 3.6GHz",
+        "graphics": "NVIDIA GeForce GTX 1060 (6GB) / AMD Radeon RX 480 (8GB)"
+      },
+      "recommended": {
+        "os": "Windows 10",
+        "processor": "Intel Core i7-10700K @ 3.8GHz / AMD Ryzen 7 3700X @ 3.6GHz",
+        "graphics": "NVIDIA GeForce RTX 3060 / AMD Radeon RX 5700 XT"
+      }
+    },
     "warhammer-40000-dark-heresy-watchlist": {
       "steamAppId": 3710600,
       "name": "Warhammer 40,000: Dark Heresy",
@@ -288,6 +320,12 @@
         "directx": "Version 12",
         "storage": "100 GB available space"
       }
+    },
+    "warlock-dungeons-and-dragons-watchlist": {
+      "steamAppId": 3714800,
+      "name": "Warlock: Dungeons & Dragons",
+      "minimum": null,
+      "recommended": null
     },
     "witchbrook-watchlist": {
       "steamAppId": 1846700,

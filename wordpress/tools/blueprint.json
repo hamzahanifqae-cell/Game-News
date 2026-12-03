@@ -1,0 +1,41 @@
+{
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "login",
+      "username": "admin"
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "GameNews",
+        "blogdescription": "PC game release dates, system requirements and GTA VI news",
+        "timezone_string": "Asia/Karachi"
+      }
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "gamenews-core/gamenews-core.php"
+    },
+    {
+      "step": "activateTheme",
+      "themeFolderName": "gamenews-theme"
+    },
+    {
+      "step": "importWxr",
+      "file": {
+        "resource": "vfs",
+        "path": "/wordpress/gn-import/gamenews-import.xml"
+      },
+      "importer": "default"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; global $wp_rewrite; $wp_rewrite->set_permalink_structure('/news/%postname%'); $wp_rewrite->flush_rules(true); foreach (['hello-world'=>'post','sample-page'=>'page'] as $slug=>$type) { $p = get_page_by_path($slug, OBJECT, $type); if ($p) wp_delete_post($p->ID, true); } echo 'ok';"
+    }
+  ]
+}
