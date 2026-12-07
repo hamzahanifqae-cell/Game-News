@@ -8,7 +8,7 @@ import { getPublicCollection, sortByPublishDateDesc } from '../../lib/content';
 
 const stories = sortByPublishDateDesc(await getPublicCollection('articles')).filter((article) => article.data.type === 'news');
 ---
-<BaseLayout railsPerSide={4} title="Official Steam Headlines (External Links)" description="Utility index of official Steam announcement headlines for selected PC games. Each line opens the publisher’s post. Not an editorial news feed." canonicalPath="/updates" noindex adPageEligible={false} pagefindIndex={false}>
+<BaseLayout railsPerSide={11} title="Official Steam Headlines (External Links)" description="Utility index of official Steam announcement headlines for selected PC games. Each line opens the publisher’s post. Not an editorial news feed." canonicalPath="/updates" noindex adPageEligible={false} pagefindIndex={false}>
 <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
 <Breadcrumbs items={[{ label: 'Official Steam headlines' }]} />
 <p class="editorial-kicker text-brand-700">External headlines</p>

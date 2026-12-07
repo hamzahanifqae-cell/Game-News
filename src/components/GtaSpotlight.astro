@@ -1,15 +1,19 @@
 ---
+import AdInline from './AdInline.astro';
 const updates = [
   { date: '2026-11-19', label: 'November 19, 2026', type: 'Launch', title: 'GTA VI is out now.', description: 'Rockstar says Grand Theft Auto VI is now available worldwide for PlayStation 5 and Xbox Series X|S. No PC version is listed.', source: 'https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available', action: 'Read Rockstar’s launch post' },
   { date: '2026-11-10', label: 'November 10, 2026', type: 'Pre-load', title: 'Pre-loading opened before launch.', description: 'Rockstar opened pre-loading for digital pre-orders on PlayStation 5 and Xbox Series X|S ahead of the November 19 launch.', source: 'https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now', action: 'Read Rockstar’s pre-load post' },
   { date: '2026-10-15', label: 'October 15, 2026', type: 'Trailer', title: 'The launch trailer is here.', description: 'Rockstar released the GTA VI launch trailer ahead of the November 19 launch. Watch the original video on Rockstar’s site.', source: 'https://www.rockstargames.com/VI/launch-trailer', action: 'Watch at Rockstar' },
 ];
 ---
-<section class="gta-spotlight" aria-labelledby="gta-title">
+<section class="gta-spotlight gta-spotlight--hero" aria-labelledby="gta-title">
   <div class="gta-banner">
     <div class="gta-topline"><span class="gta-badge"><span aria-hidden="true">✦</span> THE BIG SPOTLIGHT</span><span class="gta-publisher">ROCKSTAR GAMES</span></div>
     <div class="gta-banner-content"><div><p class="gta-eyebrow">VICE CITY. A NEW CHAPTER.</p><h1 id="gta-title">Grand Theft Auto <span>VI.</span></h1><p class="gta-subtitle">Out now on PlayStation 5 and Xbox Series X|S.</p></div><div class="gta-actions"><a class="gta-primary" href="#gta-updates">Explore GTA VI updates <span aria-hidden="true">↓</span></a><a class="gta-secondary" href="https://www.rockstargames.com/VI/launch-trailer" target="_blank" rel="noopener noreferrer">Watch official trailer <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div>
   </div>
+</section>
+<AdInline slot="homeMid" class="!my-6" />
+<section class="gta-spotlight gta-spotlight--updates" aria-label="GTA VI updates">
   <div class="gta-updates" id="gta-updates">
     <div class="gta-updates-heading"><div><p class="gta-eyebrow">THE LATEST FROM LEONIDA</p><h2>GTA VI, in focus.</h2></div><p>Official sources.<br />Checked November 23, 2026.</p></div>
     <div class="gta-update-grid">{updates.map((update,index) => <article class="gta-update"><div class="gta-update-meta"><span>{update.type}</span><span class="gta-number" aria-hidden="true">0{index+1}</span></div><h3>{update.title}</h3><p>{update.description}</p><time datetime={update.date}>{update.label}</time><a href={update.source} target="_blank" rel="noopener noreferrer">{update.action}<span aria-hidden="true">↗</span><span class="sr-only"> (opens Rockstar in a new tab)</span></a></article>)}</div>
@@ -17,7 +21,7 @@ const updates = [
   </div>
 </section>
 <style>
-.gta-spotlight{margin:26px 0 48px;border-radius:24px;overflow:hidden;background:#160d28;border:1px solid #3a254b;box-shadow:0 18px 50px #25113416;color:#fff;}
+.gta-spotlight{margin:26px 0 48px;}.gta-spotlight--hero{margin-bottom:0;}.gta-spotlight--updates{margin-top:0;}.gta-spotlight--updates .gta-updates{border-top:0;}.gta-spotlight{border-radius:24px;overflow:hidden;background:#160d28;border:1px solid #3a254b;box-shadow:0 18px 50px #25113416;color:#fff;}
 .gta-banner{position:relative;isolation:isolate;min-height:350px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at top right,#622c54,#271039 70%);}
 
 .gta-banner::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#170b2666 0%,#170b2600 22%,#170b2600 45%,#170b26c9 76%,#170b26 100%);}

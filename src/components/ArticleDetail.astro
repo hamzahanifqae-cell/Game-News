@@ -154,6 +154,7 @@ const structuredData = {
     {/* More ads after the text, topping the page up to the site's ad target (25). */}
     <AdRun narrow {...adsToFill({ desktop: 2 + 2 + IN_ARTICLE_ADS, mobile: 2 + IN_ARTICLE_ADS })} />
 
+<AdRun desktop={2} mobile={0} /> {/* tablets: their sidebar ads only show from 1024px, so 2 more here keep the page at 25 */}
     {/* News articles get a release date history, unless the body already has its own Timeline. */}
     {data.type === 'news' && !headings.some((h) => /^timeline$/i.test(h.text)) && <DateHistory article={article} />}
 
