@@ -23,17 +23,24 @@ const rows = Array.from({ length: Math.max(desktop, mobile) }, (_, i) => i);
 ---
 
 {wide > 0 && (
-  <div class="ad-run-wide rails-only">
-    {Array.from({ length: wide }, () => <div class="my-8"><AdBanner {...adsterraBanners.rectangle300x250} media={AD_MEDIA.rails} /></div>)}
+  <div class="ad-run-wide ad-run-grid rails-only">
+    {Array.from({ length: wide }, () => <div class="my-4"><AdBanner {...adsterraBanners.rectangle300x250} media={AD_MEDIA.rails} /></div>)}
   </div>
 )}
 {rows.length > 0 && (
-  <div class:list={['ad-run', className]} data-ad-run={`${desktop}/${mobile}`}>
+  <div class:list={['ad-run', 'ad-run-grid', className]} data-ad-run={`${desktop}/${mobile}`}>
     {rows.map((i) => (
-      <div class="my-8 norails-only">
+      <div class="my-4 norails-only">
         {i < desktop && <AdBanner {...fill[i % fill.length]} media={AD_MEDIA.noRails} class="norails-only hidden md:block" />}
         {i < mobile && <AdBanner {...FILL_MOBILE[i % FILL_MOBILE.length]} media={AD_MEDIA.phone} class="norails-only block md:hidden" />}
       </div>
     ))}
   </div>
 )}
+
+<style>
+  /* Ads in a run sit side by side where they fit (two or three 300x250s per row), centred, instead of
+     one tall column with empty space either side. A 728x90 still takes its own row. */
+  .ad-run-grid { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 24px; margin: 16px 0; }
+  .ad-run-grid > div { flex: 0 0 auto; max-width: 100%; }
+</style>
