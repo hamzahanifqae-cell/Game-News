@@ -10,7 +10,7 @@ const { Content } = await render(page);
 const settings = await getSiteSettings();
 ---
 
-<BaseLayout
+<BaseLayout railsPerSide={2}
   title={page.data.seoTitle || 'Terms of Use'}
   description={page.data.seoDescription || `Terms of use for ${settings.siteName}.`}
   canonicalPath="/terms"

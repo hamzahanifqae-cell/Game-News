@@ -23,7 +23,7 @@ const reviewDate = page.data.policyReviewDate?.toLocaleDateString('en-US', {
 const isDraft = !page.data.policyReviewDate;
 ---
 
-<BaseLayout
+<BaseLayout railsPerSide={4}
   title={page.data.seoTitle || 'Privacy Policy'}
   description={page.data.seoDescription || `Privacy policy for ${settings.siteName}.`}
   canonicalPath="/privacy"

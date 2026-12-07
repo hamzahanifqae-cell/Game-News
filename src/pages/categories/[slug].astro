@@ -20,7 +20,7 @@ const articles = sortByPublishDateDesc(await getPublicCollection('articles')).fi
 const apps = (await getPublicCollection('apps')).filter((a) => a.data.category === category.id);
 ---
 
-<BaseLayout
+<BaseLayout railsPerSide={3}
   title={category.data.name}
   description={category.data.description || `Browse ${category.data.name} content.`}
   canonicalPath={`/categories/${category.id}`}

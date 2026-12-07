@@ -30,7 +30,7 @@ const jsonLd = site && listUrl ? {
   },
 } : undefined;
 ---
-<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/games" jsonLd={jsonLd} adPageEligible={games.length > 0}>
+<BaseLayout railsPerSide={2} title={pageTitle} description={pageDescription} canonicalPath="/games" jsonLd={jsonLd} adPageEligible={games.length > 0}>
 <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
 <Breadcrumbs items={[{ label: 'Popular games' }]} />
 <p class="editorial-kicker text-brand-700">Popular PC games</p><h1 class="mt-4 font-sans text-4xl tracking-tight sm:text-5xl">{pageHeading}</h1>

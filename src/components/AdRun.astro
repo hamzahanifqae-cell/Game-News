@@ -24,8 +24,8 @@ const rows = Array.from({ length: Math.max(desktop, mobile) }, (_, i) => i);
   <div class:list={['ad-run', className]} data-ad-run={`${desktop}/${mobile}`}>
     {rows.map((i) => (
       <div class="my-8">
-        {i < desktop && <AdBanner {...fill[i % fill.length]} media={AD_MEDIA.desktop} class="hidden md:block" />}
-        {i < mobile && <AdBanner {...FILL_MOBILE[i % FILL_MOBILE.length]} media={AD_MEDIA.mobile} class="block md:hidden" />}
+        {i < desktop && <AdBanner {...fill[i % fill.length]} media={AD_MEDIA.noRails} class="norails-only hidden md:block" />}
+        {i < mobile && <AdBanner {...FILL_MOBILE[i % FILL_MOBILE.length]} media={AD_MEDIA.phone} class="norails-only block md:hidden" />}
       </div>
     ))}
   </div>

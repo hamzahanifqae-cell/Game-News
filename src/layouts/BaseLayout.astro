@@ -34,6 +34,12 @@ interface Props {
    * the Adsterra units are placed directly in the layout and components.
    */
   adPageEligible?: boolean;
+  /**
+   * 160x600 ads in each side column (screens 1024px+ wide, 720px+ tall). Each takes about 647px of
+   * height, so a page sets no more than its shortest content height (1024-1920px wide) / 647;
+   * otherwise the columns outgrow the content and leave blank space under it. Default 0.
+   */
+  railsPerSide?: number;
 }
 
 const {
@@ -50,6 +56,7 @@ const {
   modifiedTime,
   jsonLd,
   pagefindIndex = true,
+  railsPerSide = 0,
   adPageEligible = true,
 } = Astro.props;
 const settings = await getSiteSettings();
@@ -122,13 +129,13 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
         page beside the content. Only on screens 1024px+ wide and 720px+ tall. */}
     <div class="rails-wrap flex-1">
       <aside class="ad-rail-col" aria-label="Advertisements">
-        {[0, 1, 2].map(() => <AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} />)}
+        {Array.from({ length: railsPerSide }, () => <AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} />)}
       </aside>
       <main id="main-content" class="min-w-0" data-pagefind-body={pagefindIndex ? true : undefined}>
         <slot />
       </main>
       <aside class="ad-rail-col" aria-label="Advertisements">
-        {[0, 1, 2].map(() => <AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} />)}
+        {Array.from({ length: railsPerSide }, () => <AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} />)}
       </aside>
     </div>
     <Footer />
@@ -140,7 +147,9 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
   .ad-rail-col { display: none; }
   @media (min-width: 1024px) and (min-height: 720px) {
     .rails-wrap { display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 16px; padding: 24px 8px 0; }
-    .ad-rail-col { display: flex; flex-direction: column; gap: 32px; }
+    /* Spread from the top of the page to the bottom. */
+    .ad-rail-col { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-bottom: 32px; }
+    .norails-only { display: none !important; }
   }
   /* 1280-1535px: articles drop the left contents column (the list shows above the text instead),
      so the text keeps its width next to the 280px sidebar. */
@@ -154,6 +163,6 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
   @media (min-width: 1024px) and (max-width: 1279.98px) and (min-height: 720px) {
     .article-layout { display: block !important; }
     .ad-banner.md\:block { display: none !important; }
-    .ad-banner.md\:hidden { display: block !important; }
+    .ad-banner.md\:hidden:not(.norails-only) { display: block !important; }
   }
 </style>

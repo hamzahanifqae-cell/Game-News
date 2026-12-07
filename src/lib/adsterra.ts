@@ -21,7 +21,7 @@ const b = adsterraBanners;
  * same size for now; create a separate unit per slot in the Adsterra dashboard and paste its key
  * here to track each placement on its own.
  */
-/* articleEnd, blogInFeed, blogBottom and pcRequirementsMid sit in a column beside a sidebar that is narrower than
+/* articleEnd, blogInFeed, blogBottom, pcRequirementsMid and appTop sit in a column beside a sidebar that is narrower than
    728px on some screens, so they use 468x60 (a cut-off ad hides part of the advertiser's banner). */
 export const adPlacements: Record<string, { desktop: Unit; mobile: Unit }> = {
   homeMid: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
@@ -31,7 +31,7 @@ export const adPlacements: Record<string, { desktop: Unit; mobile: Unit }> = {
   categoryInFeed: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
   gamesInFeed: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
   articleEnd: { desktop: b.banner468x60, mobile: b.rectangle300x250 },
-  appTop: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  appTop: { desktop: b.banner468x60, mobile: b.rectangle300x250 },
   appBottom: { desktop: b.rectangle300x250, mobile: b.rectangle300x250 },
   pcRequirementsMid: { desktop: b.banner468x60, mobile: b.rectangle300x250 },
   gamesTop: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
@@ -57,6 +57,12 @@ export const AD_MEDIA = {
   wide: '(min-width: 1024px)',
   /** Side rails need room beside the 1152px content column, and height for the whole 600px unit. */
   rails: '(min-width: 1024px) and (min-height: 720px)',
+  /** Desktop/tablet screens WITHOUT side columns; filler ads there move into the side columns otherwise. */
+  noRails: '(min-width: 768px) and (max-width: 1023.98px), (min-width: 1024px) and (max-height: 719.98px)',
+  /** Phones only. */
+  phone: '(max-width: 767.98px)',
+  /** Anything without side columns (phones, tablets, short screens). */
+  notRails: '(max-width: 1023.98px), (max-height: 719.98px)',
 } as const;
 
 /**
