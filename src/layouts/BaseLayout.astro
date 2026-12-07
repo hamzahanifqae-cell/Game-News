@@ -164,6 +164,18 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
             if (!visible && !b.classList.contains('ad-empty')) return;
             b.classList.toggle('ad-empty', !filled);
           });
+          // Side columns never run past the end of the content: drop side ads that hang below it.
+          var m = document.getElementById('main-content');
+          if (m) {
+            var end = m.getBoundingClientRect().bottom;
+            document.querySelectorAll('.ad-rail-col').forEach(function (col) {
+              var ads = Array.prototype.slice.call(col.querySelectorAll('.ad-banner:not(.ad-unused):not(.ad-empty)'));
+              for (var i = ads.length - 1; i >= 0; i--) {
+                if (ads[i].getBoundingClientRect().bottom > end + 1) ads[i].classList.add('ad-unused');
+                else break;
+              }
+            });
+          }
         }
         window.addEventListener('load', function () { [1500, 3000, 5000, 8000, 12000].forEach(function (t) { setTimeout(sweep, t); }); });
       })();
@@ -183,7 +195,9 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
     .rails-wrap { display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; grid-template-areas: 'left main right'; gap: 16px; padding: 24px 8px 0; }
     /* Spread from the top of the page to the bottom. */
     .ad-rail-col { display: flex; flex-direction: column; gap: 32px; padding-bottom: 32px; align-self: start; }
-    .rails-wrap > main { grid-area: main; }
+    /* align-self: start keeps main as tall as its content (not stretched to the side columns), so
+       window.gnRailFits measures the real end of the content. */
+    .rails-wrap > main { grid-area: main; align-self: start; }
     .ad-rail-col--left { grid-area: left; }
     .ad-rail-col--right { grid-area: right; }
     .norails-only { display: none !important; }
