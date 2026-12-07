@@ -1,5 +1,5 @@
 ---
-import { adsToFill } from '../../lib/adsterra';
+import { adsToFill, splitFill } from '../../lib/adsterra';
 import AdRun from '../../components/AdRun.astro';
 import AdInline from '../../components/AdInline.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -100,6 +100,7 @@ const appJsonLd = {
     <div class="mt-8">
       <SpecTable app={app} />
     </div>
+    <AdRun {...splitFill(adsToFill({ desktop: 2, mobile: 2 }), 2)[0]} />
 
     <div class="prose-article mt-8">
       <Content />
@@ -108,7 +109,7 @@ const appJsonLd = {
 
     <AdInline slot="appBottom" />
 
-    <AdRun {...adsToFill({ desktop: 2, mobile: 2 })} />
+    <AdRun {...splitFill(adsToFill({ desktop: 2, mobile: 2 }), 2)[1]} />
 
     {relatedArticles.length > 0 && (
       <div class="mt-12 border-t border-line pt-10">

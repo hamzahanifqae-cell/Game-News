@@ -1,5 +1,5 @@
 ---
-import { adsToFill } from '../lib/adsterra';
+import { adsToFill, splitFill } from '../lib/adsterra';
 import AdRun from '../components/AdRun.astro';
 import AdInline from '../components/AdInline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -37,12 +37,13 @@ const jsonLd = site && listUrl ? {
 <p class="mt-4 max-w-2xl leading-7 text-ink-muted">Explore popular games, read the details, then download through the official Steam store. Each button clearly identifies where it takes you. Release-date coverage is separate: see the <a class="underline text-brand-700" href="/blog">upcoming games watchlist</a>, the <a class="underline text-brand-700" href="/news/gta-vi-release-watchlist">GTA VI console launch</a>, and the <a class="underline text-brand-700" href="/news/fable-watchlist">new Fable release date</a>. GTA V Enhanced on this page is a different, already released PC game.</p>
 <div class="mt-8 border-y border-line py-4 text-sm text-ink-muted">Research-based guidance · No invented performance scores · Official sources only</div>
 <AdInline slot="gamesTop" class="!mb-0" />
+<AdRun {...splitFill(adsToFill({ desktop: 2, mobile: 2 }), 2)[0]} />
 <h2 class="section-heading mb-7 mt-12">Popular PC picks</h2>
 <p class="mb-7 max-w-3xl text-sm leading-6 text-ink-muted">Selected from <a class="underline" href="https://store.steampowered.com/charts/mostplayed/">Steam’s most-played chart</a>, checked 16 October 2026. This reflects player activity, not Google search volume; rankings change.</p>
 <div class="grid gap-8 md:grid-cols-3">{games.map(app => <AppCard app={app} />)}</div>
 <AdInline slot="gamesInFeed" />
 
-<AdRun {...adsToFill({ desktop: 2, mobile: 2 })} />
+<AdRun {...splitFill(adsToFill({ desktop: 2, mobile: 2 }), 2)[1]} />
 <p class="mt-8 text-xs leading-6 text-ink-muted">GameNews is not affiliated with these publishers and does not host the game files.</p>
 </section>
 </BaseLayout>

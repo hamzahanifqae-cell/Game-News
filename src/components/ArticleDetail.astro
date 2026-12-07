@@ -28,7 +28,7 @@ const { article, shareImage } = Astro.props;
 const { data } = article;
 const { Content, headings } = await render(article);
 /** 300x250 ads placed through the article text (markdoc.config.mjs). */
-const IN_ARTICLE_ADS = 8;
+const IN_ARTICLE_ADS = 16;
 
 const category = await getCategory(data.category);
 const author = await getPublicEntry('authors', data.author);

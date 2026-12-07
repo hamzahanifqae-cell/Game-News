@@ -118,32 +118,33 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
       <AdBanner {...adsterraBanners.leaderboard728x90} media={AD_MEDIA.desktop} class="hidden md:block" />
       <AdBanner {...adsterraBanners.mobile320x50} media={AD_MEDIA.mobile} class="block md:hidden" />
     </div>
-    {/* Left and right side rails (160x600, stay in view while scrolling), only on wide screens. */}
-    <div class="ad-rail ad-rail--left" aria-label="Advertisement"><AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} /></div>
-    <div class="ad-rail ad-rail--right" aria-label="Advertisement"><AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} /></div>
-    <main id="main-content" class="flex-1" data-pagefind-body={pagefindIndex ? true : undefined}>
-      <slot />
-    </main>
+    {/* Left and right side columns of ads (3 x 160x600 each, one under another), scrolling with the
+        page beside the content. Only on screens 1024px+ wide and 720px+ tall. */}
+    <div class="rails-wrap flex-1">
+      <aside class="ad-rail-col" aria-label="Advertisements">
+        {[0, 1, 2].map(() => <AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} />)}
+      </aside>
+      <main id="main-content" class="min-w-0" data-pagefind-body={pagefindIndex ? true : undefined}>
+        <slot />
+      </main>
+      <aside class="ad-rail-col" aria-label="Advertisements">
+        {[0, 1, 2].map(() => <AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} />)}
+      </aside>
+    </div>
     <Footer />
     <ConsentBanner part="body" ga4MeasurementId={settings.analyticsProvider === 'ga4' ? settings.analyticsId : null} />
   </body>
 </html>
 
 <style is:global>
-  .ad-rail { display: none; }
+  .ad-rail-col { display: none; }
   @media (min-width: 1024px) and (min-height: 720px) {
-    /* Below the 77px sticky header; the min-height keeps the whole 600px unit on screen. */
-    .ad-rail { display: block; position: fixed; top: 96px; z-index: 10; width: 160px; }
-    .ad-rail--left { left: max(8px, calc(50% - 576px - 184px)); }
-    .ad-rail--right { right: max(8px, calc(50% - 576px - 184px)); }
+    .rails-wrap { display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 16px; padding: 24px 8px 0; }
+    .ad-rail-col { display: flex; flex-direction: column; gap: 32px; }
   }
-  /* 1280-1535px: no free margin, so the page is pulled in to make room for both rails (content stays
-     at least ~930px, enough for 728x90 banners). Header and footer backgrounds still run edge to edge. */
-  @media (min-width: 1024px) and (max-width: 1535.98px) and (min-height: 720px) {
-    body { padding-left: 176px; padding-right: 176px; }
-    body > header, body > footer { margin-left: -176px; margin-right: -176px; padding-left: 176px; padding-right: 176px; }
-    /* Articles drop the left contents column here (the contents list shows above the text instead),
-       so the text keeps its full width next to the 280px sidebar. */
+  /* 1280-1535px: articles drop the left contents column (the list shows above the text instead),
+     so the text keeps its width next to the 280px sidebar. */
+  @media (min-width: 1280px) and (max-width: 1535.98px) and (min-height: 720px) {
     .article-layout { grid-template-columns: minmax(0, 1fr) 280px !important; }
     .article-layout > .hidden:first-child { display: none !important; }
     .toc-inline { display: block !important; }

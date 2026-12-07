@@ -1,5 +1,5 @@
 ---
-import { adsToFill } from '../../lib/adsterra';
+import { adsToFill, splitFill } from '../../lib/adsterra';
 import AdRun from '../../components/AdRun.astro';
 import AdInline from '../../components/AdInline.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -48,6 +48,7 @@ const apps = (await getPublicCollection('apps')).filter((a) => a.data.category =
 
     {articles.length > 0 && (
       <div class="mt-12">
+        <AdRun {...splitFill(adsToFill({ desktop: 1 + (articles.length > 3 ? 1 : 0), mobile: 1 + (articles.length > 3 ? 1 : 0) }), 2)[0]} />
         <h2 class="mb-5 text-xl font-semibold text-ink">Articles</h2>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((article) => <ArticleCard article={article} showImage={!apps.some(app => app.data.coverImage?.src === article.data.coverImage?.src)} />)}
@@ -56,7 +57,7 @@ const apps = (await getPublicCollection('apps')).filter((a) => a.data.category =
     )}
 
     {articles.length > 3 && <AdInline slot="categoryBottom" />}
-    <AdRun {...adsToFill({ desktop: 1 + (articles.length > 3 ? 1 : 0), mobile: 1 + (articles.length > 3 ? 1 : 0) })} />
+    <AdRun {...splitFill(adsToFill({ desktop: 1 + (articles.length > 3 ? 1 : 0), mobile: 1 + (articles.length > 3 ? 1 : 0) }), 2)[1]} />
 
     {apps.length === 0 && articles.length === 0 && (
       <div class="mt-10 rounded-xl border border-line bg-white p-8 text-center">

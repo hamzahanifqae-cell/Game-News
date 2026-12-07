@@ -119,3 +119,11 @@ export const FILL_DESKTOP = [adsterraBanners.leaderboard728x90, adsterraBanners.
 /** For a run inside a column narrower than 728px (beside a sidebar): 468x60 in place of 728x90. */
 export const FILL_NARROW = [adsterraBanners.banner468x60, adsterraBanners.rectangle300x250] as const;
 export const FILL_MOBILE = [adsterraBanners.rectangle300x250, adsterraBanners.mobile320x50] as const;
+
+/** Splits a top-up into `parts` groups (earlier groups get the extra), to place ads between sections. */
+export function splitFill(fill: { desktop: number; mobile: number }, parts: number) {
+  return Array.from({ length: parts }, (_, i) => ({
+    desktop: Math.floor(fill.desktop / parts) + (i < fill.desktop % parts ? 1 : 0),
+    mobile: Math.floor(fill.mobile / parts) + (i < fill.mobile % parts ? 1 : 0),
+  }));
+}

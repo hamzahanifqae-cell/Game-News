@@ -1,5 +1,5 @@
 ---
-import { adsToFill } from '../lib/adsterra';
+import { adsToFill, splitFill } from '../lib/adsterra';
 import AdRun from '../components/AdRun.astro';
 import AdInline from '../components/AdInline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -72,6 +72,7 @@ const jsonLd = site && url ? {
 <p class="mt-4 max-w-2xl leading-7 text-ink-muted">The minimum and recommended specs that each publisher lists on Steam, side by side, in release order. The wording is Steam's own; we only put it in one table. A minimum spec is what the publisher says the game needs to start and run, not a frame-rate promise. Specs checked on Steam on <strong class="text-ink">{formatEditorialDate(checkedAt)}</strong>.</p>
 <p class="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">Release dates for every game: <a class="underline text-brand-700" href="/blog">PC release calendar</a>.</p>
 
+<AdRun narrow {...splitFill(adsToFill({ desktop: 2 + 1, mobile: 1 }), 2)[0]} />
 <h2 class="mt-10 text-2xl font-semibold tracking-tight text-ink">At a glance</h2>
 <ul class="mt-4 max-w-2xl list-disc space-y-2 pl-5 leading-7">
   <li><strong>{withSpecs.length} of {rows.length}</strong> games we cover have published PC specs on Steam. The other {withoutSpecs.length} don't list a processor, memory or graphics card yet.</li>
@@ -129,7 +130,7 @@ const jsonLd = site && url ? {
   <h2 id="method" class="text-xl font-semibold tracking-tight text-ink">How this table is made</h2>
   <p class="mt-3 leading-7 text-ink-muted">We read each game's official Steam store listing and copy its minimum and recommended specs without changing them. We don't rank graphics cards or guess frame rates. If a publisher updates its listing, the next check updates this page. Each game's article has the full spec table, the release date and the sources.</p>
 </section>
-<AdRun narrow {...adsToFill({ desktop: 2 + 1, mobile: 1 })} />
+<AdRun narrow {...splitFill(adsToFill({ desktop: 2 + 1, mobile: 1 }), 2)[1]} />
 </section>
 <AdSidebar />
 </div>

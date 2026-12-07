@@ -33,13 +33,13 @@ export default defineMarkdocConfig({
       ...nodes.document,
       transform(node, config) {
         const children = node.transformChildren(config);
-        // inArticleAds = how many 300x250 ads to place in the text: after paragraphs 2, 5, 8, ...
-        // (every 3rd), and any that don't fit go at the end of the text, so the count is exact.
+        // inArticleAds = how many 300x250 ads to place in the text: after paragraphs 2, 4, 6, ...
+        // (every 2nd), and any that don't fit go at the end of the text, so the count is exact.
         const wanted = Number(config.variables?.inArticleAds ?? (config.variables?.inArticleAd ? 1 : 0));
         if (wanted > 0) {
           const paraIdx = children.map((c, i) => (c?.name === 'p' ? i : -1)).filter((i) => i >= 0);
           const spots = [];
-          for (let k = 1; k < paraIdx.length && spots.length < wanted; k += 3) spots.push(paraIdx[k]);
+          for (let k = 1; k < paraIdx.length && spots.length < wanted; k += 2) spots.push(paraIdx[k]);
           const extra = wanted - spots.length;
           for (const at of spots.reverse()) children.splice(at + 1, 0, inArticleAdTag());
           for (let e = 0; e < extra; e++) children.push(inArticleAdTag());

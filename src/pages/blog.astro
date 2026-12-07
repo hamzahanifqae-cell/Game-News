@@ -1,5 +1,5 @@
 ---
-import { adsToFill } from '../lib/adsterra';
+import { adsToFill, splitFill } from '../lib/adsterra';
 import AdRun from '../components/AdRun.astro';
 import AdInline from '../components/AdInline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -73,6 +73,8 @@ const jsonLd = site && listUrl ? {
 <p class="mt-4 max-w-2xl leading-7 text-ink-muted">Every upcoming game we cover, in release order. A date is listed only when the official Steam page or the publisher gives a calendar day; otherwise you see the announced window. Platforms are the ones we could confirm from official sources. Each row links to the full article with sources.{lastChecked && <> Latest check: <strong class="text-ink">{formatEditorialDate(lastChecked)}</strong>.</>}</p>
 <p class="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">Will your PC run them? <a class="underline text-brand-700" href="/pc-requirements">Compare the PC requirements</a>. Games you can install now are on <a class="underline text-brand-700" href="/games">popular PC games</a>.</p>
 
+<AdRun narrow {...splitFill(adsToFill({ desktop: 2 + 2, mobile: 2 }), 2)[0]} />
+
 <h2 id="dated" class="mt-10 text-2xl font-semibold tracking-tight text-ink">Confirmed release dates</h2>
 <table class="calendar mt-5">
   <thead><tr><th scope="col">Date</th><th scope="col">Game</th><th scope="col">Platforms</th><th scope="col">Source</th></tr></thead>
@@ -131,7 +133,7 @@ const jsonLd = site && listUrl ? {
   <h2 id="guides" class="text-2xl font-semibold tracking-tight text-ink">Guides and checklists</h2>
   <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{guides.map(article => <ArticleCard article={article} />)}</div>
 </section>}
-<AdRun narrow {...adsToFill({ desktop: 2 + 2, mobile: 2 })} />
+<AdRun narrow {...splitFill(adsToFill({ desktop: 2 + 2, mobile: 2 }), 2)[1]} />
 </section>
 <AdSidebar />
 </div>
