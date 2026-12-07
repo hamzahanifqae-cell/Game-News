@@ -154,20 +154,18 @@ This project uses Google's **Basic Consent Mode**, not Advanced: [the GA4 tag is
 - Ads only render when the master gate is on (see above) **and** the page is ad-eligible **and** the specific placement has a valid ad-unit ID.
 - Every ad slot reserves space up front (`src/components/AdSlot.astro`) sized to its format, to avoid layout shift.
 - Ads are visually separated from navigation and from official-source links (e.g. the AdSense slot on an app page is never adjacent to the "Visit official page" button's click target).
-- Ads are never placed on the 404 page or the search page, and are labeled "Advertisement."
+- Every ad is labeled "Advertisement." The 404 and search pages carry ads too (see below).
 
-### Adsterra placements (25 in total, the agreed maximum)
+### Adsterra placements: 25 ads on every ad-eligible page
 
-Site-wide (layout): Social Bar, Popunder, header 728x90 (desktop) / 320x50 (phones), footer 468x60.
-Articles: 300x250 after paragraph 2, a second 300x250 after paragraph 8 in articles with 10+ paragraphs,
-Native Banner at the end, `articleEnd` slot after the author box, sidebar 160x300 and 160x600.
-Other pages (`src/components/AdInline.astro`, slots in `adPlacements` in `src/lib/adsterra.ts`):
-`homeMid`, homepage Native Banner, `homeBottom`, `listInFeed` (after the 6th card on news/reviews/
-tutorials/troubleshooting lists), `blogInFeed`, `categoryInFeed`, `gamesInFeed`, `appTop`, `appBottom`,
-`pcRequirementsMid`, `gamesTop`, `categoryBottom` (categories with 4+ articles), `listBottom` (lists with
-13+ items), `blogBottom`. Each slot shows 728x90 on desktop and 300x250 on phones. The new slots reuse the
-existing units of the same size; to track them separately, create one Adsterra unit per slot and paste
-its key into `adPlacements`.
+Every ad-eligible page shows exactly 25 ads on desktop and 25 on phones (`AD_TARGET` in
+`src/lib/adsterra.ts`). The layout gives Social Bar, Popunder, the header banner and (desktop) the
+footer 468x60; each page adds its own named slots (`AdInline`, `adPlacements`), articles place 8
+in-article 300x250s through the text (`IN_ARTICLE_ADS`, markdoc.config.mjs), and `AdRun` tops the
+page up to 25 with rotating sizes (`adsToFill`). When adding or removing an ad on a page, update the
+numbers passed to `adsToFill` there so the total stays 25.
+Every other page (about, contact, privacy, terms, 404, search, in-progress, updates, categories index)
+also carries 25: the layout ads plus an `AdRun` at the end of the page.
 
 ## SEO, crawling, and search indexing
 

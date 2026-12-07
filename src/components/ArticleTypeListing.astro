@@ -1,4 +1,6 @@
 ---
+import { adsToFill } from '../lib/adsterra';
+import AdRun from './AdRun.astro';
 import AdInline from './AdInline.astro';
 import ArticleCard from './ArticleCard.astro';
 import { getPublicCollection, sortByPublishDateDesc } from '../lib/content';
@@ -30,6 +32,7 @@ const items = all.filter((a) => a.data.type === type);
       </div>
     )}
     {items.length > 12 && <AdInline slot="listBottom" />}
+    <AdRun {...adsToFill({ desktop: 1 + (items.length > 12 ? 1 : 0), mobile: 1 + (items.length > 12 ? 1 : 0) })} />
     </>
   ) : (
     <div class="mt-10 border-t border-line py-12">

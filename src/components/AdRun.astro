@@ -1,0 +1,29 @@
+---
+/**
+ * A run of ad slots that tops a page up to the site's ad target. `desktop` and `mobile` are how
+ * many ads to add on each screen size; sizes rotate (728x90, 300x250, 468x60 on desktop;
+ * 300x250 and 320x50 on phones). Only the unit for the current screen is loaded (AdBanner).
+ */
+import AdBanner from './AdBanner.astro';
+import { AD_MEDIA, FILL_DESKTOP, FILL_MOBILE } from '../lib/adsterra';
+
+interface Props {
+  desktop: number;
+  mobile: number;
+  class?: string;
+}
+
+const { desktop, mobile, class: className = '' } = Astro.props;
+const rows = Array.from({ length: Math.max(desktop, mobile) }, (_, i) => i);
+---
+
+{rows.length > 0 && (
+  <div class:list={['ad-run', className]} data-ad-run={`${desktop}/${mobile}`}>
+    {rows.map((i) => (
+      <div class="my-8">
+        {i < desktop && <AdBanner {...FILL_DESKTOP[i % FILL_DESKTOP.length]} media={AD_MEDIA.desktop} class="hidden md:block" />}
+        {i < mobile && <AdBanner {...FILL_MOBILE[i % FILL_MOBILE.length]} media={AD_MEDIA.mobile} class="block md:hidden" />}
+      </div>
+    ))}
+  </div>
+)}

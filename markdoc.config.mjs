@@ -1,5 +1,5 @@
 import { defineMarkdocConfig, nodes, Markdoc } from '@astrojs/markdoc/config';
-import { adsterraBanners, adsterraBannerTag, adsterraWriteScript, IN_ARTICLE_SECOND } from './src/lib/adsterra.ts';
+import { adsterraBanners, adsterraBannerTag, adsterraWriteScript } from './src/lib/adsterra.ts';
 
 const { Tag } = Markdoc;
 
@@ -33,13 +33,16 @@ export default defineMarkdocConfig({
       ...nodes.document,
       transform(node, config) {
         const children = node.transformChildren(config);
-        if (config.variables?.inArticleAd) {
-          // First ad after the 2nd paragraph; a second one after the 8th, only in longer articles
-          // (at least 10 paragraphs), so the two are always well apart.
+        // inArticleAds = how many 300x250 ads to place in the text: after paragraphs 2, 5, 8, ...
+        // (every 3rd), and any that don't fit go at the end of the text, so the count is exact.
+        const wanted = Number(config.variables?.inArticleAds ?? (config.variables?.inArticleAd ? 1 : 0));
+        if (wanted > 0) {
           const paraIdx = children.map((c, i) => (c?.name === 'p' ? i : -1)).filter((i) => i >= 0);
-          if (paraIdx.length >= 10) children.splice(paraIdx[7] + 1, 0, inArticleAdTag(IN_ARTICLE_SECOND));
-          const first = paraIdx.length >= 2 ? paraIdx[1] : -1;
-          children.splice(first >= 0 ? first + 1 : children.length, 0, inArticleAdTag());
+          const spots = [];
+          for (let k = 1; k < paraIdx.length && spots.length < wanted; k += 3) spots.push(paraIdx[k]);
+          const extra = wanted - spots.length;
+          for (const at of spots.reverse()) children.splice(at + 1, 0, inArticleAdTag());
+          for (let e = 0; e < extra; e++) children.push(inArticleAdTag());
         }
         return new Tag('article', node.transformAttributes(config), children);
       },

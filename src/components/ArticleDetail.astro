@@ -1,4 +1,6 @@
 ---
+import { adsToFill } from '../lib/adsterra';
+import AdRun from './AdRun.astro';
 import AdInline from './AdInline.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
@@ -25,6 +27,8 @@ interface Props {
 const { article, shareImage } = Astro.props;
 const { data } = article;
 const { Content, headings } = await render(article);
+/** 300x250 ads placed through the article text (markdoc.config.mjs). */
+const IN_ARTICLE_ADS = 8;
 
 const category = await getCategory(data.category);
 const author = await getPublicEntry('authors', data.author);
@@ -142,10 +146,13 @@ const structuredData = {
       <TableOfContents headings={headings} />
 
       <div class="prose-article" id="article-body">
-        {/* inArticleAd: markdoc.config.mjs places the Adsterra 300x250 after the 2nd paragraph. */}
-        <Content inArticleAd={true} />
+        {/* inArticleAds: markdoc.config.mjs places that many Adsterra 300x250s through the text (after paragraphs 2, 5, 8, ...). */}
+        <Content inArticleAds={IN_ARTICLE_ADS} />
       </div>
     </div>
+
+    {/* More ads after the text, topping the page up to the site's ad target (25). */}
+    <AdRun {...adsToFill({ desktop: 2 + 2 + IN_ARTICLE_ADS, mobile: 2 + IN_ARTICLE_ADS })} />
 
     {/* News articles get a release date history, unless the body already has its own Timeline. */}
     {data.type === 'news' && !headings.some((h) => /^timeline$/i.test(h.text)) && <DateHistory article={article} />}

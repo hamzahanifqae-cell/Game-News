@@ -1,4 +1,6 @@
 ---
+import { adsToFill } from '../lib/adsterra';
+import AdRun from '../components/AdRun.astro';
 import AdInline from '../components/AdInline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppCard from '../components/AppCard.astro';
@@ -40,6 +42,7 @@ const jsonLd = site && listUrl ? {
 <div class="grid gap-8 md:grid-cols-3">{games.map(app => <AppCard app={app} />)}</div>
 <AdInline slot="gamesInFeed" />
 
+<AdRun {...adsToFill({ desktop: 2, mobile: 2 })} />
 <p class="mt-8 text-xs leading-6 text-ink-muted">GameNews is not affiliated with these publishers and does not host the game files.</p>
 </section>
 </BaseLayout>

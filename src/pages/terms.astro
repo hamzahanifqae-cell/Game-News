@@ -1,4 +1,6 @@
 ---
+import AdRun from '../components/AdRun.astro';
+import { adsToFill } from '../lib/adsterra';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { render } from 'astro:content';
 import { getLegalPage, getSiteSettings } from '../lib/content';
@@ -20,4 +22,7 @@ const settings = await getSiteSettings();
       <Content />
     </div>
   </article>
+<div class="mx-auto max-w-6xl px-4 sm:px-6">
+  <AdRun {...adsToFill({ desktop: 0, mobile: 0 })} />
+</div>
 </BaseLayout>

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06",
+  "checkedAt": "2026-12-07",
   "source": "Steam store API (appdetails, US English)",
   "games": {
     "ananta-watchlist": {
@@ -112,6 +112,12 @@
       "minimum": null,
       "recommended": null
     },
+    "grave-seasons-watchlist": {
+      "steamAppId": 3255110,
+      "name": "Grave Seasons",
+      "minimum": null,
+      "recommended": null
+    },
     "gundam-rogue-orbit-watchlist": {
       "steamAppId": 1963680,
       "name": "GUNDAM ROGUE ORBIT",
@@ -151,6 +157,24 @@
       "name": "Metro 2039",
       "minimum": null,
       "recommended": null
+    },
+    "monster-hunter-wilds-ascendance-watchlist": {
+      "steamAppId": 4829700,
+      "name": "Monster Hunter Wilds: Ascendance",
+      "minimum": {
+        "os": "Windows10 (64-bit Required)/Windows11 (64-bit Required)",
+        "processor": "Intel Core i5-10400 or Intel Core i3-12100 or AMD Ryzen 5 3600",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA GeForce GTX 1660(VRAM 6GB) or AMD Radeon RX 5500 XT(VRAM 8GB)",
+        "directx": "Version 12"
+      },
+      "recommended": {
+        "os": "Windows10 (64-bit Required)/Windows11 (64-bit Required)",
+        "processor": "Intel Core i5-10400 or Intel Core i3-12100 or AMD Ryzen 5 3600",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA GeForce RTX 2060 Super(VRAM 8GB) or AMD Radeon RX 6600(VRAM 8GB)",
+        "directx": "Version 12"
+      }
     },
     "outward-2-watchlist": {
       "steamAppId": 2849490,
@@ -280,6 +304,12 @@
         "directx": "Version 12",
         "storage": "150 GB available space"
       },
+      "recommended": null
+    },
+    "state-of-decay-3-watchlist": {
+      "steamAppId": 1340720,
+      "name": "State of Decay 3",
+      "minimum": null,
       "recommended": null
     },
     "stranger-than-heaven-watchlist": {

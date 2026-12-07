@@ -90,3 +90,24 @@ export function adsterraBannerTag(adKey: string, width: number, height: number):
 </script>
 <script data-cfasync="false" src="${ADSTERRA_BANNER_SRC}${adKey}"></script>`;
 }
+
+/** Ads per page the site aims for, counted separately on desktop and on phones. */
+export const AD_TARGET = 25;
+
+/**
+ * Ads the layout itself shows on every ad-eligible page: Social Bar, Popunder and the header banner
+ * on both screens, plus the footer 468x60 on desktop only.
+ */
+export const LAYOUT_ADS = { desktop: 4, mobile: 3 } as const;
+
+/** How many more ads a page needs to reach AD_TARGET, given the ads it already shows. */
+export function adsToFill(own: { desktop: number; mobile: number }) {
+  return {
+    desktop: Math.max(0, AD_TARGET - LAYOUT_ADS.desktop - own.desktop),
+    mobile: Math.max(0, AD_TARGET - LAYOUT_ADS.mobile - own.mobile),
+  };
+}
+
+/** Banner sizes used in turn for filler slots, so a run of ads is not one size repeated. */
+export const FILL_DESKTOP = [adsterraBanners.leaderboard728x90, adsterraBanners.rectangle300x250, adsterraBanners.banner468x60] as const;
+export const FILL_MOBILE = [adsterraBanners.rectangle300x250, adsterraBanners.mobile320x50] as const;

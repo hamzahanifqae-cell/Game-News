@@ -1,4 +1,6 @@
 ---
+import AdRun from '../../components/AdRun.astro';
+import { adsToFill } from '../../lib/adsterra';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { newsGames } from '../../lib/news';
 
@@ -16,4 +18,7 @@ Astro.response.headers.set('Cache-Control', 'no-store');
     <p class="mt-4 leading-7 text-ink-muted">{retired ? 'GameNews does not republish Steam announcements into their own pages. Use the publisher’s original post, or read a dated GameNews feature on the upcoming games watchlist.' : 'Check the address or open the upcoming games watchlist.'}</p>
     <p class="mt-6"><a class="font-semibold text-brand-700 underline" href="/blog">Upcoming PC games watchlist</a></p>
   </article>
+<div class="mx-auto max-w-6xl px-4 sm:px-6">
+  <AdRun {...adsToFill({ desktop: 0, mobile: 0 })} />
+</div>
 </BaseLayout>
