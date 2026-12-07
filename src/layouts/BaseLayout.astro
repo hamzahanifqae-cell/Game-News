@@ -118,6 +118,9 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
       <AdBanner {...adsterraBanners.leaderboard728x90} media={AD_MEDIA.desktop} class="hidden md:block" />
       <AdBanner {...adsterraBanners.mobile320x50} media={AD_MEDIA.mobile} class="block md:hidden" />
     </div>
+    {/* Left and right side rails (160x600, stay in view while scrolling), only on wide screens. */}
+    <div class="ad-rail ad-rail--left" aria-label="Advertisement"><AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} /></div>
+    <div class="ad-rail ad-rail--right" aria-label="Advertisement"><AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} /></div>
     <main id="main-content" class="flex-1" data-pagefind-body={pagefindIndex ? true : undefined}>
       <slot />
     </main>
@@ -125,3 +128,13 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
     <ConsentBanner part="body" ga4MeasurementId={settings.analyticsProvider === 'ga4' ? settings.analyticsId : null} />
   </body>
 </html>
+
+<style is:global>
+  .ad-rail { display: none; }
+  @media (min-width: 1536px) and (min-height: 720px) {
+    /* Sits in the empty space beside the 1152px content column, below the 77px sticky header; the min-height keeps the whole 600px unit on screen. */
+    .ad-rail { display: block; position: fixed; top: 96px; z-index: 10; width: 160px; }
+    .ad-rail--left { left: calc(50% - 576px - 184px); }
+    .ad-rail--right { right: calc(50% - 576px - 184px); }
+  }
+</style>

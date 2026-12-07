@@ -51,6 +51,8 @@ export const AD_MEDIA = {
   desktop: '(min-width: 768px)',
   mobile: '(max-width: 767.98px)',
   wide: '(min-width: 1024px)',
+  /** Side rails need room beside the 1152px content column, and height for the whole 600px unit. */
+  rails: '(min-width: 1536px) and (min-height: 720px)',
 } as const;
 
 /**
