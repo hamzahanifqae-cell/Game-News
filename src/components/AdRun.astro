@@ -19,6 +19,9 @@ interface Props {
 
 const { desktop, mobile, wide = 0, narrow = false, class: className = '' } = Astro.props;
 const fill = narrow ? FILL_NARROW : FILL_DESKTOP;
+// Same-size ads together (tallest first), so each row of the side-by-side layout is even and a short
+// 728x90 never sits beside a tall 300x250 with white space under it.
+const desktopUnits = Array.from({ length: desktop }, (_, i) => fill[i % fill.length]).sort((a, b) => b.height - a.height || b.width - a.width);
 const rows = Array.from({ length: Math.max(desktop, mobile) }, (_, i) => i);
 ---
 
@@ -31,7 +34,7 @@ const rows = Array.from({ length: Math.max(desktop, mobile) }, (_, i) => i);
   <div class:list={['ad-run', 'ad-run-grid', className]} data-ad-run={`${desktop}/${mobile}`}>
     {rows.map((i) => (
       <div class="my-4 norails-only">
-        {i < desktop && <AdBanner {...fill[i % fill.length]} media={AD_MEDIA.noRails} class="norails-only hidden md:block" />}
+        {i < desktop && <AdBanner {...desktopUnits[i]} media={AD_MEDIA.noRails} class="norails-only hidden md:block" />}
         {i < mobile && <AdBanner {...FILL_MOBILE[i % FILL_MOBILE.length]} media={AD_MEDIA.phone} class="norails-only block md:hidden" />}
       </div>
     ))}
