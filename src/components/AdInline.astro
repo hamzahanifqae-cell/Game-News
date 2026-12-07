@@ -1,0 +1,28 @@
+---
+/**
+ * A content-width ad slot: the desktop unit (usually 728x90) on screens from 768px and the mobile
+ * unit (usually 300x250) on phones. Only the unit that matches the screen is loaded (AdBanner).
+ */
+import AdBanner from './AdBanner.astro';
+import { adPlacements, AD_MEDIA } from '../lib/adsterra';
+
+interface Props {
+  slot: keyof typeof adPlacements;
+  class?: string;
+}
+
+const { slot, class: className = '' } = Astro.props;
+const placement = adPlacements[slot];
+const same = placement.desktop.adKey === placement.mobile.adKey && placement.desktop.width === placement.mobile.width;
+---
+
+<div class:list={['ad-inline my-10', className]} data-ad-slot={slot}>
+  {same ? (
+    <AdBanner {...placement.desktop} />
+  ) : (
+    <>
+      <AdBanner {...placement.desktop} media={AD_MEDIA.desktop} class="hidden md:block" />
+      <AdBanner {...placement.mobile} media={AD_MEDIA.mobile} class="block md:hidden" />
+    </>
+  )}
+</div>

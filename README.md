@@ -156,6 +156,19 @@ This project uses Google's **Basic Consent Mode**, not Advanced: [the GA4 tag is
 - Ads are visually separated from navigation and from official-source links (e.g. the AdSense slot on an app page is never adjacent to the "Visit official page" button's click target).
 - Ads are never placed on the 404 page or the search page, and are labeled "Advertisement."
 
+### Adsterra placements (25 in total, the agreed maximum)
+
+Site-wide (layout): Social Bar, Popunder, header 728x90 (desktop) / 320x50 (phones), footer 468x60.
+Articles: 300x250 after paragraph 2, a second 300x250 after paragraph 8 in articles with 10+ paragraphs,
+Native Banner at the end, `articleEnd` slot after the author box, sidebar 160x300 and 160x600.
+Other pages (`src/components/AdInline.astro`, slots in `adPlacements` in `src/lib/adsterra.ts`):
+`homeMid`, homepage Native Banner, `homeBottom`, `listInFeed` (after the 6th card on news/reviews/
+tutorials/troubleshooting lists), `blogInFeed`, `categoryInFeed`, `gamesInFeed`, `appTop`, `appBottom`,
+`pcRequirementsMid`, `gamesTop`, `categoryBottom` (categories with 4+ articles), `listBottom` (lists with
+13+ items), `blogBottom`. Each slot shows 728x90 on desktop and 300x250 on phones. The new slots reuse the
+existing units of the same size; to track them separately, create one Adsterra unit per slot and paste
+its key into `adPlacements`.
+
 ## SEO, crawling, and search indexing
 
 - `sitemap.xml` is generated automatically (`@astrojs/sitemap`) and excludes `/keystatic` and `/search`. Draft and sample content never reach the sitemap because they're filtered out of the collections the sitemap is built from. URLs use `PUBLIC_SITE_URL` (required at build time, see above) — never `example.com`.

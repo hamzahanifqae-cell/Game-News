@@ -1,4 +1,5 @@
 ---
+import AdInline from './AdInline.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -171,6 +172,8 @@ const structuredData = {
         </div>
       </div>
     )}
+
+    <AdInline slot="articleEnd" />
   </article>
 
   {related.length > 0 && (

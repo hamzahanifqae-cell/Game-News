@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03",
+  "checkedAt": "2026-12-06",
   "source": "Steam store API (appdetails, US English)",
   "games": {
     "ananta-watchlist": {
@@ -7,6 +7,28 @@
       "name": "ANANTA",
       "minimum": null,
       "recommended": null
+    },
+    "attack-on-titan-3-watchlist": {
+      "steamAppId": 2916700,
+      "name": "Attack on Titan 3",
+      "minimum": {
+        "os": "Windows 11, 64bit",
+        "processor": "Intel Core i5-10600K or higher, AMD Ryzen5 2600 or higher",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA: GeForce GTX 1660 SUPER VRAM 6GB or higher, AMD: Radeon RX 5700 XT VRAM 8GB or higher",
+        "directx": "Version 12",
+        "storage": "125 GB available space",
+        "notes": "SSD is required. The above specs are expected to provide 30 fps gameplay using a resolution of 1920x1080 with grapics quality set to Low and upscaling enabled. Note: These specs comply with the system requirements of the Windows 11 operating system."
+      },
+      "recommended": {
+        "os": "Windows 11, 64bit",
+        "processor": "Intel Core i7-10700K or higher, AMD Ryzen7 5700X or higher",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA: GeForce RTX 3060 Ti VRAM 8GB or higher, AMD: Radeon RX 7700 XT VRAM 12GB or higher",
+        "directx": "Version 12",
+        "storage": "125 GB available space",
+        "notes": "SSD is required. NVMe SSD recommended. The above specs are expected to provide 60 fps gameplay using a resolution of 1920x1080 with graphics quality set to High. Notes: - When using a monitor with a resolution above Full HD or a widescreen monitor, additional VRAM may be required depending on your settings. - These specs comply with the system requirements of the Windows 11 operating system."
+      }
     },
     "clockwork-revolution-watchlist": {
       "steamAppId": 2439280,
@@ -177,6 +199,28 @@
         "notes": "1440p / 60 FPS with upscaling enabled. SSD installation required."
       }
     },
+    "professor-layton-new-world-of-steam-watchlist": {
+      "steamAppId": 3384600,
+      "name": "Professor Layton and the New World of Steam",
+      "minimum": {
+        "os": "Windows 11 64bit",
+        "processor": "Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz / AMD Ryzen 3 3100",
+        "memory": "8 GB RAM",
+        "graphics": "NVIDIA GeForce GTX1050Ti / Radeon RX 570",
+        "directx": "Version 12",
+        "storage": "22 GB available space",
+        "notes": "Estimated performance: 1920x1080@30fps with graphics preset settings at \"Low\"."
+      },
+      "recommended": {
+        "os": "Windows 11 64bit",
+        "processor": "Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz / AMD Ryzen 7 3800X 8-Core Prosessor",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA GeForce RTX 2070 SUPER / AMD Radeon RX 5700 XT",
+        "directx": "Version 12",
+        "storage": "22 GB available space",
+        "notes": "Estimated performance: 1920x1080@60fps with graphics preset settings at \"Medium\"."
+      }
+    },
     "resident-evil-veronica-watchlist": {
       "steamAppId": 4824610,
       "name": "Resident Evil Veronica",
@@ -205,11 +249,66 @@
         "notes": "1920 × 1080 @ 60 fps"
       }
     },
+    "sea-of-remnants-watchlist": {
+      "steamAppId": 3633680,
+      "name": "Sea of Remnants",
+      "minimum": {
+        "os": "Windows 10/11 64-bit or later",
+        "processor": "Intel Core i7-9700 / AMD Ryzen 5 3600X",
+        "memory": "16 GB RAM",
+        "graphics": "GTX 1060（6GB）/RX 480（8GB）",
+        "directx": "Version 11",
+        "storage": "60 GB available space"
+      },
+      "recommended": {
+        "os": "Windows 10/11 64-bit or later",
+        "processor": "Intel Core i7-12700 / AMD Ryzen 7 7700X",
+        "memory": "32 GB RAM",
+        "graphics": "RTX 3070 Ti/RX 6800XT",
+        "directx": "Version 12",
+        "storage": "80 GB available space"
+      }
+    },
+    "squadron-42-watchlist": {
+      "steamAppId": 4045720,
+      "name": "Squadron 42",
+      "minimum": {
+        "os": "Windows 11",
+        "processor": "Quad Core CPU - Intel: i7 (Sandy Bridge or later), AMD: Bulldozer or later",
+        "memory": "16 GB RAM",
+        "graphics": "DirectX 11.1 compatible Graphics Card with 8 GB VRAM",
+        "directx": "Version 12",
+        "storage": "150 GB available space"
+      },
+      "recommended": null
+    },
     "stranger-than-heaven-watchlist": {
       "steamAppId": 4260840,
       "name": "Stranger Than Heaven",
       "minimum": null,
       "recommended": null
+    },
+    "stronghold-4-watchlist": {
+      "steamAppId": 2153760,
+      "name": "Stronghold 4",
+      "minimum": {
+        "os": "Windows 10 or 11 (64 Bit)",
+        "processor": "Intel Core i5-4670 or AMD equivalent",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA GeForce GTX 1060 (3 GB)",
+        "directx": "Version 12",
+        "storage": "33 GB available space",
+        "notes": "SSD is Recommended"
+      },
+      "recommended": {
+        "os": "Windows 10 or 11 (64 Bit)",
+        "processor": "Intel Core i5-7600 or AMD equivalent",
+        "memory": "16 GB RAM",
+        "graphics": "NVIDIA GeForce RTX 2060 (6 GB)",
+        "directx": "Version 12",
+        "storage": "33 GB available space",
+        "notes": "SSD is Recommended"
+      }
     },
     "the-expanse-osiris-reborn-watchlist": {
       "steamAppId": 3727390,
@@ -244,6 +343,12 @@
         "storage": "80 GB available space",
         "notes": "1080p / 60 FPS / High preset / Quality upscaling; SSD required"
       }
+    },
+    "total-war-warhammer-40000-watchlist": {
+      "steamAppId": 4199910,
+      "name": "Total War: WARHAMMER 40,000",
+      "minimum": null,
+      "recommended": null
     },
     "trine-6-together-in-time-watchlist": {
       "steamAppId": 2932260,
@@ -345,6 +450,26 @@
       "name": "Wo Long 2: Wings of Ember",
       "minimum": null,
       "recommended": null
+    },
+    "young-suns-watchlist": {
+      "steamAppId": 4149610,
+      "name": "Young Suns",
+      "minimum": {
+        "os": "Windows 10",
+        "processor": "Intel Core i3-6100/AMD Ryzen 3 1200",
+        "memory": "8 GB RAM",
+        "graphics": "Nvidia GTX950/ASUS R7 370",
+        "directx": "Version 11",
+        "storage": "5 GB available space"
+      },
+      "recommended": {
+        "os": "Windows 11",
+        "processor": "Intel Core i5-12600/AMD Ryzen 7 5700X",
+        "memory": "16 GB RAM",
+        "graphics": "Nvidia RTX 3070/AMD RX 6700XT",
+        "directx": "Version 11",
+        "storage": "5 GB available space"
+      }
     }
   }
 }

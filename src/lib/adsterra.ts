@@ -13,6 +13,34 @@ export const adsterraBanners = {
   skyscraper160x600: { adKey: '4fcafad22c758c511b79356003cd99ef', width: 160, height: 600 },
 } as const;
 
+type Unit = { adKey: string; width: number; height: number };
+const b = adsterraBanners;
+
+/**
+ * Extra placements across the site (one named slot each). They reuse the existing units of the
+ * same size for now; create a separate unit per slot in the Adsterra dashboard and paste its key
+ * here to track each placement on its own.
+ */
+export const adPlacements: Record<string, { desktop: Unit; mobile: Unit }> = {
+  homeMid: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  homeBottom: { desktop: b.rectangle300x250, mobile: b.rectangle300x250 },
+  listInFeed: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  blogInFeed: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  categoryInFeed: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  gamesInFeed: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  articleEnd: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  appTop: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  appBottom: { desktop: b.rectangle300x250, mobile: b.rectangle300x250 },
+  pcRequirementsMid: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  gamesTop: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  categoryBottom: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  listBottom: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  blogBottom: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+};
+
+/** Second in-article 300x250, placed after the 8th paragraph of articles with 10+ paragraphs. */
+export const IN_ARTICLE_SECOND = b.rectangle300x250;
+
 export const ADSTERRA_NATIVE_KEY = '8a06355af567ff3c8b9f69df4cde6094';
 export const ADSTERRA_NATIVE_SRC = `https://bauval.org/21/${ADSTERRA_NATIVE_KEY}`;
 export const ADSTERRA_SOCIAL_BAR_SRC = 'https://bauval.org/14/06f205a60c274329d77187c6598a975a';

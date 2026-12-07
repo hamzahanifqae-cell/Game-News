@@ -1,4 +1,5 @@
 ---
+import AdInline from '../components/AdInline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -85,6 +86,8 @@ const jsonLd = site && listUrl ? {
   </tbody>
 </table>
 
+<AdInline slot="blogInFeed" />
+
 {undated.length > 0 && <>
 <h2 id="window" class="mt-12 text-2xl font-semibold tracking-tight text-ink">Announced window, no day yet</h2>
 <table class="calendar mt-5">
@@ -120,6 +123,8 @@ const jsonLd = site && listUrl ? {
   <p class="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">These games have left the calendar. Each article was updated with the official release details.</p>
   <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{released.map(article => <ArticleCard article={article} showImage={false} />)}</div>
 </section>}
+<AdInline slot="blogBottom" />
+
 {guides.length > 0 && <section class="mt-14" aria-labelledby="guides">
   <h2 id="guides" class="text-2xl font-semibold tracking-tight text-ink">Guides and checklists</h2>
   <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{guides.map(article => <ArticleCard article={article} />)}</div>

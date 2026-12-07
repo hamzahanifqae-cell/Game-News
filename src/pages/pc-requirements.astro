@@ -1,4 +1,5 @@
 ---
+import AdInline from '../components/AdInline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSidebar from '../components/AdSidebar.astro';
@@ -77,6 +78,8 @@ const jsonLd = site && url ? {
   {ssd.length > 0 && <li><strong>SSD required:</strong> {names(ssd)}.</li>}
   {windows11Only.length > 0 && <li><strong>Windows 11 only:</strong> {names(windows11Only)}.</li>}
 </ul>
+
+<AdInline slot="pcRequirementsMid" />
 
 <h2 id="compare" class="mt-12 text-2xl font-semibold tracking-tight text-ink">Minimum and recommended specs</h2>
 <table class="specs mt-5">

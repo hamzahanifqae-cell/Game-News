@@ -1,4 +1,5 @@
 ---
+import AdInline from './AdInline.astro';
 import ArticleCard from './ArticleCard.astro';
 import { getPublicCollection, sortByPublishDateDesc } from '../lib/content';
 
@@ -18,9 +19,18 @@ const items = all.filter((a) => a.data.type === type);
   <p class="mt-2 max-w-2xl text-ink-muted">{intro}</p>
 
   {items.length > 0 ? (
+    <>
     <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((article) => <ArticleCard article={article} />)}
+      {items.slice(0, 6).map((article) => <ArticleCard article={article} />)}
     </div>
+    <AdInline slot="listInFeed" />
+    {items.length > 6 && (
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {items.slice(6).map((article) => <ArticleCard article={article} />)}
+      </div>
+    )}
+    {items.length > 12 && <AdInline slot="listBottom" />}
+    </>
   ) : (
     <div class="mt-10 border-t border-line py-12">
       <p class="text-ink-muted">Our first stories are in preparation. Come back soon for new reading.</p>

@@ -1,4 +1,5 @@
 ---
+import AdInline from '../../components/AdInline.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import AppCard from '../../components/AppCard.astro';
@@ -41,6 +42,8 @@ const apps = (await getPublicCollection('apps')).filter((a) => a.data.category =
       </div>
     )}
 
+    <AdInline slot="categoryInFeed" />
+
     {articles.length > 0 && (
       <div class="mt-12">
         <h2 class="mb-5 text-xl font-semibold text-ink">Articles</h2>
@@ -49,6 +52,8 @@ const apps = (await getPublicCollection('apps')).filter((a) => a.data.category =
         </div>
       </div>
     )}
+
+    {articles.length > 3 && <AdInline slot="categoryBottom" />}
 
     {apps.length === 0 && articles.length === 0 && (
       <div class="mt-10 rounded-xl border border-line bg-white p-8 text-center">
