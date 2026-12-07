@@ -139,11 +139,29 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
       </aside>
     </div>
     <Footer />
+    {/* Ad slots Adsterra leaves empty (no ad to serve, blocked, or not the registered domain) close up
+        after a few seconds, so they don't leave blank space. A slot that fills later reopens. */}
+    <script is:inline>
+      (function () {
+        function sweep() {
+          document.querySelectorAll('.ad-banner').forEach(function (b) {
+            var slot = b.querySelector('.ad-slot');
+            if (!slot) return;
+            var filled = slot.querySelector('iframe, img, ins, a, div[id^="container-"] *');
+            var visible = b.offsetParent !== null || b.getClientRects().length;
+            if (!visible && !b.classList.contains('ad-empty')) return;
+            b.classList.toggle('ad-empty', !filled);
+          });
+        }
+        window.addEventListener('load', function () { setTimeout(sweep, 4000); setTimeout(sweep, 10000); });
+      })();
+    </script>
     <ConsentBanner part="body" ga4MeasurementId={settings.analyticsProvider === 'ga4' ? settings.analyticsId : null} />
   </body>
 </html>
 
 <style is:global>
+  .ad-banner.ad-empty { display: none !important; }
   .ad-rail-col { display: none; }
   .rails-only { display: none; }
   @media (min-width: 1024px) and (min-height: 720px) {

@@ -83,7 +83,7 @@ const topics = [
   {href:'/news/gta-vi-release-watchlist', title:'Read the GTA VI brief', copy:'Dated Rockstar sources for the November 19 console launch and the platforms listed.', icon:'fix', tone:'teal'},
 ];
 ---
-<BaseLayout railsPerSide={8} title={homeTitle} description={homeDescription} canonicalPath="/" jsonLd={homeJsonLd} adPageEligible={articles.length > 0}>
+<BaseLayout railsPerSide={7} title={homeTitle} description={homeDescription} canonicalPath="/" jsonLd={homeJsonLd} adPageEligible={articles.length > 0}>
 <div class="magazine mx-auto max-w-6xl px-4 sm:px-6">
   <nav class="topic-strip" aria-label="Explore topics"><span class="explore-label">EXPLORE</span><a href="/news/gta-vi-release-watchlist">GTA VI</a><a href="/games">PC gaming</a><a href="/blog">Upcoming games</a><a href="/about">How we write</a><a href="/blog" class="all-topics">All stories <span aria-hidden="true">↗</span></a></nav>
   <GtaSpotlight />
@@ -122,7 +122,7 @@ const topics = [
   <AdInline slot="homeBottom" class="home-ad" />
   <AdRun desktop={2} mobile={2} class="home-ad" />
   <section class="journal-invitation"><div><p class="section-eyebrow">THERE’S MORE TO EXPLORE</p><h2>Follow your curiosity.</h2><p>Open official store pages, PC requirements and download links for games you can install now.</p></div><a href="/games" class="magazine-button">Browse games you can play now ↗</a></section>
-  <AdRun wide={2} {...adsToFill({ desktop: 3 + 12, mobile: 3 + 12 })} class="home-ad" />
+  <AdRun wide={4} {...adsToFill({ desktop: 3 + 12, mobile: 3 + 12 })} class="home-ad" />
 </div>
 </BaseLayout>
 <style>
