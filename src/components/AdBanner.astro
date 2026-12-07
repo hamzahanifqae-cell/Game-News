@@ -20,12 +20,14 @@ interface Props {
   /** Media query the banner is shown for. Pair it with matching CSS classes on `class`. */
   media?: string;
   class?: string;
+  /** Side-column ad: load only if it fits beside the page content. */
+  fit?: boolean;
 }
 
-const { adKey, width, height, media = 'all', class: className = '' } = Astro.props;
+const { adKey, width, height, media = 'all', class: className = '', fit = false } = Astro.props;
 // Adsterra's exact tag, written in place only if the visitor allows advertising cookies and
 // the screen size matches (see adsterraWriteScript).
-const writeScript = adsterraWriteScript(adsterraBannerTag(adKey, width, height), media);
+const writeScript = adsterraWriteScript(adsterraBannerTag(adKey, width, height), media, fit);
 ---
 
 <div class:list={['ad-banner', className]} data-pagefind-ignore>

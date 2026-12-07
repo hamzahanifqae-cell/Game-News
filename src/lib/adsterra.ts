@@ -83,10 +83,12 @@ export function adsterraAsyncScript(src: string): string {
   return `if (window.gnAdsAllowed !== false) { var s = document.createElement('script'); s.async = true; s.setAttribute('data-cfasync', 'false'); s.src = ${JSON.stringify(src)}; (document.body || document.documentElement).appendChild(s); }`;
 }
 
-export function adsterraWriteScript(tagHtml: string, media?: string): string {
+export function adsterraWriteScript(tagHtml: string, media?: string, fitBesideContent = false): string {
   const encoded = Buffer.from(tagHtml, 'utf8').toString('base64');
   const mediaCheck = media && media !== 'all' ? ` && window.matchMedia(\`${media}\`).matches` : '';
-  return `if (window.gnAdsAllowed !== false${mediaCheck}) { document.write(atob(\`${encoded}\`)); }`;
+  // Side-column ads load only if they fit beside the page content (window.gnRailFits, BaseLayout).
+  const fitCheck = fitBesideContent ? ' && (!window.gnRailFits || window.gnRailFits(document.currentScript))' : '';
+  return `if (window.gnAdsAllowed !== false${mediaCheck}${fitCheck}) { document.write(atob(\`${encoded}\`)); }`;
 }
 
 /** Adsterra's banner tag exactly as the dashboard gives it. */

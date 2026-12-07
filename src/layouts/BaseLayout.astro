@@ -127,15 +127,27 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
     </div>
     {/* Left and right side columns of ads (3 x 160x600 each, one under another), scrolling with the
         page beside the content. Only on screens 1024px+ wide and 720px+ tall. */}
+    <script is:inline>
+      // A side-column ad fits if its whole 600px unit ends above the bottom of the page content.
+      window.gnRailFits = function (s) {
+        var b = s && s.closest && s.closest('.ad-banner'), m = document.getElementById('main-content');
+        if (!b || !m) return true;
+        var ok = b.getBoundingClientRect().top + 600 <= m.getBoundingClientRect().bottom + 1;
+        if (!ok) b.classList.add('ad-unused');
+        return ok;
+      };
+    </script>
     <div class="rails-wrap flex-1">
-      <aside class="ad-rail-col" aria-label="Advertisements">
-        {Array.from({ length: railsPerSide }, () => <AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} />)}
-      </aside>
       <main id="main-content" class="min-w-0" data-pagefind-body={pagefindIndex ? true : undefined}>
         <slot />
       </main>
-      <aside class="ad-rail-col" aria-label="Advertisements">
-        {Array.from({ length: railsPerSide }, () => <AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} />)}
+      {/* Side columns come after the content in the page, so each ad can check that it still fits
+          beside the content before it loads; ads that would hang below the content never load. */}
+      <aside class="ad-rail-col ad-rail-col--left" aria-label="Advertisements">
+        {Array.from({ length: railsPerSide }, () => <AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} fit />)}
+      </aside>
+      <aside class="ad-rail-col ad-rail-col--right" aria-label="Advertisements">
+        {Array.from({ length: railsPerSide }, () => <AdBanner {...adsterraBanners.skyscraper160x600} media={AD_MEDIA.rails} fit />)}
       </aside>
     </div>
     <Footer />
@@ -161,13 +173,16 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
 </html>
 
 <style is:global>
-  .ad-banner.ad-empty { display: none !important; }
+  .ad-banner.ad-empty, .ad-banner.ad-unused { display: none !important; }
   .ad-rail-col { display: none; }
   .rails-only { display: none !important; }
   @media (min-width: 1024px) and (min-height: 720px) {
-    .rails-wrap { display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 16px; padding: 24px 8px 0; }
+    .rails-wrap { display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; grid-template-areas: 'left main right'; gap: 16px; padding: 24px 8px 0; }
     /* Spread from the top of the page to the bottom. */
-    .ad-rail-col { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-bottom: 32px; }
+    .ad-rail-col { display: flex; flex-direction: column; gap: 32px; padding-bottom: 32px; align-self: start; }
+    .rails-wrap > main { grid-area: main; }
+    .ad-rail-col--left { grid-area: left; }
+    .ad-rail-col--right { grid-area: right; }
     .norails-only { display: none !important; }
     .rails-only { display: flex !important; }
   }
