@@ -21,21 +21,23 @@ const b = adsterraBanners;
  * same size for now; create a separate unit per slot in the Adsterra dashboard and paste its key
  * here to track each placement on its own.
  */
+/* articleEnd, blogInFeed, blogBottom and pcRequirementsMid sit in a column beside a sidebar that is narrower than
+   728px on some screens, so they use 468x60 (a cut-off ad hides part of the advertiser's banner). */
 export const adPlacements: Record<string, { desktop: Unit; mobile: Unit }> = {
   homeMid: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
   homeBottom: { desktop: b.rectangle300x250, mobile: b.rectangle300x250 },
   listInFeed: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
-  blogInFeed: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  blogInFeed: { desktop: b.banner468x60, mobile: b.rectangle300x250 },
   categoryInFeed: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
   gamesInFeed: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
-  articleEnd: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  articleEnd: { desktop: b.banner468x60, mobile: b.rectangle300x250 },
   appTop: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
   appBottom: { desktop: b.rectangle300x250, mobile: b.rectangle300x250 },
-  pcRequirementsMid: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  pcRequirementsMid: { desktop: b.banner468x60, mobile: b.rectangle300x250 },
   gamesTop: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
   categoryBottom: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
   listBottom: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
-  blogBottom: { desktop: b.leaderboard728x90, mobile: b.rectangle300x250 },
+  blogBottom: { desktop: b.banner468x60, mobile: b.rectangle300x250 },
 };
 
 /** Second in-article 300x250, placed after the 8th paragraph of articles with 10+ paragraphs. */
@@ -48,11 +50,13 @@ export const ADSTERRA_POPUNDER_SRC = 'https://abscloud.org/1/017f788aaa300a445c2
 
 /** Breakpoints used by the placements (match Tailwind md and lg). */
 export const AD_MEDIA = {
-  desktop: '(min-width: 768px)',
-  mobile: '(max-width: 767.98px)',
+  /* 1024-1279px screens tall enough for side rails use the phone-size banners (300x250, 320x50),
+     because the narrowed page has no room for 728x90. */
+  desktop: '(min-width: 768px) and (max-width: 1023.98px), (min-width: 1024px) and (max-height: 719.98px), (min-width: 1280px)',
+  mobile: '(max-width: 767.98px), (min-width: 1024px) and (max-width: 1279.98px) and (min-height: 720px)',
   wide: '(min-width: 1024px)',
   /** Side rails need room beside the 1152px content column, and height for the whole 600px unit. */
-  rails: '(min-width: 1536px) and (min-height: 720px)',
+  rails: '(min-width: 1024px) and (min-height: 720px)',
 } as const;
 
 /**
@@ -112,4 +116,6 @@ export function adsToFill(own: { desktop: number; mobile: number }) {
 
 /** Banner sizes used in turn for filler slots, so a run of ads is not one size repeated. */
 export const FILL_DESKTOP = [adsterraBanners.leaderboard728x90, adsterraBanners.rectangle300x250, adsterraBanners.banner468x60] as const;
+/** For a run inside a column narrower than 728px (beside a sidebar): 468x60 in place of 728x90. */
+export const FILL_NARROW = [adsterraBanners.banner468x60, adsterraBanners.rectangle300x250] as const;
 export const FILL_MOBILE = [adsterraBanners.rectangle300x250, adsterraBanners.mobile320x50] as const;

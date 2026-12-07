@@ -131,7 +131,7 @@ const jsonLd = site && listUrl ? {
   <h2 id="guides" class="text-2xl font-semibold tracking-tight text-ink">Guides and checklists</h2>
   <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{guides.map(article => <ArticleCard article={article} />)}</div>
 </section>}
-<AdRun {...adsToFill({ desktop: 2 + 2, mobile: 2 })} />
+<AdRun narrow {...adsToFill({ desktop: 2 + 2, mobile: 2 })} />
 </section>
 <AdSidebar />
 </div>

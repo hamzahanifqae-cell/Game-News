@@ -5,15 +5,18 @@
  * 300x250 and 320x50 on phones). Only the unit for the current screen is loaded (AdBanner).
  */
 import AdBanner from './AdBanner.astro';
-import { AD_MEDIA, FILL_DESKTOP, FILL_MOBILE } from '../lib/adsterra';
+import { AD_MEDIA, FILL_DESKTOP, FILL_MOBILE, FILL_NARROW } from '../lib/adsterra';
 
 interface Props {
   desktop: number;
   mobile: number;
+  /** The run sits in a column narrower than 728px (beside a sidebar): use 468x60 instead of 728x90. */
+  narrow?: boolean;
   class?: string;
 }
 
-const { desktop, mobile, class: className = '' } = Astro.props;
+const { desktop, mobile, narrow = false, class: className = '' } = Astro.props;
+const fill = narrow ? FILL_NARROW : FILL_DESKTOP;
 const rows = Array.from({ length: Math.max(desktop, mobile) }, (_, i) => i);
 ---
 
@@ -21,7 +24,7 @@ const rows = Array.from({ length: Math.max(desktop, mobile) }, (_, i) => i);
   <div class:list={['ad-run', className]} data-ad-run={`${desktop}/${mobile}`}>
     {rows.map((i) => (
       <div class="my-8">
-        {i < desktop && <AdBanner {...FILL_DESKTOP[i % FILL_DESKTOP.length]} media={AD_MEDIA.desktop} class="hidden md:block" />}
+        {i < desktop && <AdBanner {...fill[i % fill.length]} media={AD_MEDIA.desktop} class="hidden md:block" />}
         {i < mobile && <AdBanner {...FILL_MOBILE[i % FILL_MOBILE.length]} media={AD_MEDIA.mobile} class="block md:hidden" />}
       </div>
     ))}
