@@ -52,17 +52,17 @@ export const ADSTERRA_POPUNDER_SRC = 'https://abscloud.org/1/017f788aaa300a445c2
 export const AD_MEDIA = {
   /* 1024-1279px screens tall enough for side rails use the phone-size banners (300x250, 320x50),
      because the narrowed page has no room for 728x90. */
-  desktop: '(min-width: 768px) and (max-width: 1023.98px), (min-width: 1024px) and (max-height: 719.98px), (min-width: 1280px)',
-  mobile: '(max-width: 767.98px), (min-width: 1024px) and (max-width: 1279.98px) and (min-height: 720px)',
+  desktop: '(min-width: 768px) and (max-width: 1023.98px), (min-width: 1280px)',
+  mobile: '(max-width: 767.98px), (min-width: 1024px) and (max-width: 1279.98px)',
   wide: '(min-width: 1024px)',
   /** Side rails need room beside the 1152px content column, and height for the whole 600px unit. */
-  rails: '(min-width: 1024px) and (min-height: 720px)',
+  rails: '(min-width: 1024px)',
   /** Desktop/tablet screens WITHOUT side columns; filler ads there move into the side columns otherwise. */
-  noRails: '(min-width: 768px) and (max-width: 1023.98px), (min-width: 1024px) and (max-height: 719.98px)',
+  noRails: '(min-width: 768px) and (max-width: 1023.98px)',
   /** Phones only. */
   phone: '(max-width: 767.98px)',
   /** Anything without side columns (phones, tablets, short screens). */
-  notRails: '(max-width: 1023.98px), (max-height: 719.98px)',
+  notRails: '(max-width: 1023.98px)',
 } as const;
 
 /**

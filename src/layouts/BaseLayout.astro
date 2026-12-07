@@ -35,7 +35,7 @@ interface Props {
    */
   adPageEligible?: boolean;
   /**
-   * 160x600 ads in each side column (screens 1024px+ wide, 720px+ tall). Each takes about 647px of
+   * 160x600 ads in each side column (screens 1024px+ wide). Each takes about 647px of
    * height, so a page sets no more than its shortest content height (1024-1920px wide) / 647;
    * otherwise the columns outgrow the content and leave blank space under it. Default 0.
    */
@@ -126,7 +126,7 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
       <AdBanner {...adsterraBanners.mobile320x50} media={AD_MEDIA.mobile} class="block md:hidden" />
     </div>
     {/* Left and right side columns of ads (3 x 160x600 each, one under another), scrolling with the
-        page beside the content. Only on screens 1024px+ wide and 720px+ tall. */}
+        page beside the content. Only on screens 1024px+ wide (they scroll with the page, so any height works). */}
     <script is:inline>
       // A side-column ad fits if its whole 600px unit ends above the bottom of the page content.
       window.gnRailFits = function (s) {
@@ -174,9 +174,12 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
 
 <style is:global>
   .ad-banner.ad-empty, .ad-banner.ad-unused { display: none !important; }
+  /* Keep the gap between the end of the page content and the footer small. */
+  main > :last-child { margin-bottom: 0 !important; padding-bottom: 24px !important; }
+  main > :last-child > :last-child, main .ad-run-grid:last-child { margin-bottom: 0 !important; }
   .ad-rail-col { display: none; }
   .rails-only { display: none !important; }
-  @media (min-width: 1024px) and (min-height: 720px) {
+  @media (min-width: 1024px) {
     .rails-wrap { display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; grid-template-areas: 'left main right'; gap: 16px; padding: 24px 8px 0; }
     /* Spread from the top of the page to the bottom. */
     .ad-rail-col { display: flex; flex-direction: column; gap: 32px; padding-bottom: 32px; align-self: start; }
@@ -188,14 +191,14 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
   }
   /* 1280-1535px: articles drop the left contents column (the list shows above the text instead),
      so the text keeps its width next to the 280px sidebar. */
-  @media (min-width: 1280px) and (max-width: 1535.98px) and (min-height: 720px) {
+  @media (min-width: 1280px) and (max-width: 1535.98px) {
     .article-layout { grid-template-columns: minmax(0, 1fr) 280px !important; }
     .article-layout > .hidden:first-child { display: none !important; }
     .toc-inline { display: block !important; }
   }
   /* 1024-1279px: one column for articles (sidebar under the text), and phone-size banners in place
      of 728x90 so nothing is cut off. These match AD_MEDIA in src/lib/adsterra.ts. */
-  @media (min-width: 1024px) and (max-width: 1279.98px) and (min-height: 720px) {
+  @media (min-width: 1024px) and (max-width: 1279.98px) {
     .article-layout { display: block !important; }
     .ad-banner.md\:block { display: none !important; }
     .ad-banner.md\:hidden:not(.norails-only) { display: block !important; }
