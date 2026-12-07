@@ -10,7 +10,7 @@ const { Content } = await render(page);
 const settings = await getSiteSettings();
 ---
 
-<BaseLayout railsPerSide={11}
+<BaseLayout railsPerSide={6}
   title={page.data.seoTitle || 'Terms of Use'}
   description={page.data.seoDescription || `Terms of use for ${settings.siteName}.`}
   canonicalPath="/terms"
@@ -23,6 +23,6 @@ const settings = await getSiteSettings();
     </div>
   </article>
 <div class="mx-auto max-w-6xl px-4 sm:px-6">
-  <AdRun {...adsToFill({ desktop: 0, mobile: 0 })} />
+  <AdRun wide={10} {...adsToFill({ desktop: 0, mobile: 0 })} />
 </div>
 </BaseLayout>

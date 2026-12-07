@@ -7,7 +7,7 @@ import { getSiteSettings } from '../lib/content';
 const settings = await getSiteSettings();
 ---
 
-<BaseLayout
+<BaseLayout railsPerSide={6}
   title="Page not found"
   description="The page you're looking for doesn't exist."
   noindex
@@ -26,6 +26,6 @@ const settings = await getSiteSettings();
     </div>
   </section>
 <div class="mx-auto max-w-6xl px-4 sm:px-6">
-  <AdRun {...adsToFill({ desktop: 0, mobile: 0 })} />
+  <AdRun wide={10} {...adsToFill({ desktop: 0, mobile: 0 })} />
 </div>
 </BaseLayout>

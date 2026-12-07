@@ -63,7 +63,7 @@ const jsonLd = site && url ? {
   },
 } : undefined;
 ---
-<BaseLayout railsPerSide={10} title={pageTitle} description={pageDescription} canonicalPath="/pc-requirements" jsonLd={jsonLd} adPageEligible={withSpecs.length > 0}>
+<BaseLayout railsPerSide={9} title={pageTitle} description={pageDescription} canonicalPath="/pc-requirements" jsonLd={jsonLd} adPageEligible={withSpecs.length > 0}>
 <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_160px] lg:gap-10">
 <section class="min-w-0">
 <Breadcrumbs items={[{ label: 'Upcoming games', href: '/blog' }, { label: 'PC requirements' }]} />
@@ -132,7 +132,7 @@ const jsonLd = site && url ? {
 </section>
 <AdRun narrow {...splitFill(adsToFill({ desktop: 2 + 1, mobile: 1 }), 2)[1]} />
 </section>
-<AdRun desktop={2} mobile={0} /> {/* tablets: their sidebar ads only show from 1024px, so 2 more here keep the page at 25 */}
+<AdRun wide={1} desktop={2} mobile={0} /> {/* tablets: their sidebar ads only show from 1024px, so 2 more here keep the page at 25 */}
 <AdSidebar />
 </div>
 </BaseLayout>

@@ -30,7 +30,7 @@ const jsonLd = site && listUrl ? {
   },
 } : undefined;
 ---
-<BaseLayout railsPerSide={10} title={pageTitle} description={pageDescription} canonicalPath="/games" jsonLd={jsonLd} adPageEligible={games.length > 0}>
+<BaseLayout railsPerSide={6} title={pageTitle} description={pageDescription} canonicalPath="/games" jsonLd={jsonLd} adPageEligible={games.length > 0}>
 <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
 <Breadcrumbs items={[{ label: 'Popular games' }]} />
 <p class="editorial-kicker text-brand-700">Popular PC games</p><h1 class="mt-4 font-sans text-4xl tracking-tight sm:text-5xl">{pageHeading}</h1>
@@ -43,7 +43,7 @@ const jsonLd = site && listUrl ? {
 <div class="grid gap-8 md:grid-cols-3">{games.map(app => <AppCard app={app} />)}</div>
 <AdInline slot="gamesInFeed" />
 
-<AdRun {...splitFill(adsToFill({ desktop: 2, mobile: 2 }), 2)[1]} />
+<AdRun wide={8} {...splitFill(adsToFill({ desktop: 2, mobile: 2 }), 2)[1]} />
 <p class="mt-8 text-xs leading-6 text-ink-muted">GameNews is not affiliated with these publishers and does not host the game files.</p>
 </section>
 </BaseLayout>

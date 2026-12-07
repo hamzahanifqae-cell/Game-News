@@ -8,7 +8,7 @@ const settings = await getSiteSettings();
 const email = settings.contactEmail.trim();
 const hasEmail = email.includes('@');
 ---
-<BaseLayout railsPerSide={11}
+<BaseLayout railsPerSide={6}
   title="Contact GameNews"
   description={hasEmail ? `Contact ${settings.businessLegalName || settings.siteName}, the publisher of GameNews, about corrections, release dates, advertising or anything else on the site.` : `Contact page for GameNews. A public email address has not been published yet.`}
   canonicalPath="/contact"
@@ -49,6 +49,6 @@ const hasEmail = email.includes('@');
     </div>
   </article>
 <div class="mx-auto max-w-6xl px-4 sm:px-6">
-  <AdRun {...adsToFill({ desktop: 0, mobile: 0 })} />
+  <AdRun wide={10} {...adsToFill({ desktop: 0, mobile: 0 })} />
 </div>
 </BaseLayout>

@@ -14,7 +14,7 @@ const entries = [
 ];
 const searchData = JSON.stringify({ entries, production: import.meta.env.PROD }).replace(/</g, '\\u003c');
 ---
-<BaseLayout title="Search" description={`Search ${settings.siteName}.`} canonicalPath="/search" noindex pagefindIndex={false} adPageEligible={false}>
+<BaseLayout railsPerSide={6} title="Search" description={`Search ${settings.siteName}.`} canonicalPath="/search" noindex pagefindIndex={false} adPageEligible={false}>
   <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
     <p class="editorial-kicker mb-4 text-brand-700">Explore GameNews</p>
     <h1 class="font-sans text-4xl font-bold tracking-tight text-ink sm:text-5xl">Find a little clarity.</h1>
@@ -82,6 +82,6 @@ const searchData = JSON.stringify({ entries, production: import.meta.env.PROD })
     if (input.value) search();
   </script>
 <div class="mx-auto max-w-6xl px-4 sm:px-6">
-  <AdRun {...adsToFill({ desktop: 0, mobile: 0 })} />
+  <AdRun wide={10} {...adsToFill({ desktop: 0, mobile: 0 })} />
 </div>
 </BaseLayout>

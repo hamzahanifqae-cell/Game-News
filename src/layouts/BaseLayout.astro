@@ -56,7 +56,7 @@ const {
   modifiedTime,
   jsonLd,
   pagefindIndex = true,
-  railsPerSide = 11,
+  railsPerSide = 6,
   adPageEligible = true,
 } = Astro.props;
 const settings = await getSiteSettings();
@@ -145,11 +145,13 @@ const searchConsoleToken = searchConsoleVerification(settings.searchConsoleVerif
 
 <style is:global>
   .ad-rail-col { display: none; }
+  .rails-only { display: none; }
   @media (min-width: 1024px) and (min-height: 720px) {
     .rails-wrap { display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 16px; padding: 24px 8px 0; }
     /* Spread from the top of the page to the bottom. */
     .ad-rail-col { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-bottom: 32px; }
     .norails-only { display: none !important; }
+    .rails-only { display: block !important; }
   }
   /* 1280-1535px: articles drop the left contents column (the list shows above the text instead),
      so the text keeps its width next to the 280px sidebar. */

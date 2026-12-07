@@ -20,7 +20,7 @@ const articles = sortByPublishDateDesc(await getPublicCollection('articles')).fi
 const apps = (await getPublicCollection('apps')).filter((a) => a.data.category === category.id);
 ---
 
-<BaseLayout railsPerSide={10}
+<BaseLayout railsPerSide={9}
   title={category.data.name}
   description={category.data.description || `Browse ${category.data.name} content.`}
   canonicalPath={`/categories/${category.id}`}
@@ -57,7 +57,7 @@ const apps = (await getPublicCollection('apps')).filter((a) => a.data.category =
     )}
 
     {articles.length > 3 && <AdInline slot="categoryBottom" />}
-    <AdRun {...splitFill(adsToFill({ desktop: 1 + (articles.length > 3 ? 1 : 0), mobile: 1 + (articles.length > 3 ? 1 : 0) }), 2)[1]} />
+    <AdRun wide={2} {...splitFill(adsToFill({ desktop: 1 + (articles.length > 3 ? 1 : 0), mobile: 1 + (articles.length > 3 ? 1 : 0) }), 2)[1]} />
 
     {apps.length === 0 && articles.length === 0 && (
       <div class="mt-10 rounded-xl border border-line bg-white p-8 text-center">

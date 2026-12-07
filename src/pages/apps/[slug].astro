@@ -48,7 +48,7 @@ const appJsonLd = {
 };
 ---
 
-<BaseLayout railsPerSide={10}
+<BaseLayout railsPerSide={7}
   title={seoTitle}
   description={seoDescription}
   canonicalPath={`/apps/${app.id}`}
@@ -109,7 +109,7 @@ const appJsonLd = {
 
     <AdInline slot="appBottom" />
 
-    <AdRun narrow {...splitFill(adsToFill({ desktop: 2, mobile: 2 }), 2)[1]} />
+    <AdRun wide={6} narrow {...splitFill(adsToFill({ desktop: 2, mobile: 2 }), 2)[1]} />
 
     {relatedArticles.length > 0 && (
       <div class="mt-12 border-t border-line pt-10">
